@@ -138,6 +138,11 @@ function setupScreens(){
       };
       next.onload=update;
       next.onerror=()=>{next.alt='Не удалось открыть снимок. '+scene.name;update();};
+      // Как и в первом кадре, браузер выбирает файл под ширину колонки и плотность экрана.
+      if(scene.preview){
+        next.sizes='(max-width: 880px) 89vw, min(57vw, 820px)';
+        next.srcset='assets/screens/'+scene.preview+' 1280w, '+url(scene.id)+' '+scene.width+'w';
+      }
       next.src=url(scene.id);
     }
     const saved=choices.findIndex(btn=>btn.dataset.choice===history.state?.[story.id]);
@@ -218,6 +223,8 @@ function setupScreens(){
         const slot=distance(i,value),abs=Math.abs(slot);
         slide.style.visibility=abs>2?'hidden':'';
         if(abs>2)return;
+        // В покое рисуем центральный снимок напрямую, без трансформации слоя.
+        slide.style.transform=slot===0?'none':'';
         slide.style.setProperty('--slot',slot);
         const emphasis=.5+.5*Math.cos(Math.PI*Math.min(1,abs));
         slide.style.setProperty('--size',.92+.08*emphasis);
