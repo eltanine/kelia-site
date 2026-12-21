@@ -4,7 +4,9 @@
 
 Здесь лежат страницы сайта, снимки Кельи и руководство. Код самого приложения закрыт.
 
-В [GitHub Issues](https://github.com/eltanine/kelia/issues) можно задать вопрос или сообщить об ошибке. [Идеи для Кельи](https://github.com/eltanine/kelia/discussions/categories/ideas) обсуждаем отдельно. В Telegram есть ветки для [ошибок](https://t.me/keliacommunity/8) и [отзывов](https://t.me/keliacommunity/16).
+В [GitHub Issues](https://github.com/eltanine/kelia/issues) можно задать вопрос или сообщить об ошибке. [Идеи для Кельи на GitHub](https://github.com/eltanine/kelia/discussions/categories/ideas) обсуждаем отдельно.
+
+[Сообщить об ошибке в Telegram](https://t.me/keliacommunity/8) · [Оставить отзыв в Telegram](https://t.me/keliacommunity/16)
 
 ## Как устроен сайт
 
