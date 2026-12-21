@@ -1,0 +1,324 @@
+'use strict';
+const one = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const nav = one('#nav'), menu = one('.burger'), header = one('#header');
+const home = document.body.dataset.page === 'home';
+
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', open);
+  nav.classList.toggle('open', open);
+}
+// На узком экране ссылки меню идут в разметке раньше кнопки.
+menu.onclick = e => {
+  const open = !nav.classList.contains('open');
+  setMenu(open);
+  if (open && e.detail === 0) nav.querySelector('a').focus({preventScroll:true});
+};
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target) && nav.classList.contains('open')) {
+    if (nav.contains(e.target)) menu.focus({preventScroll:true});
+    setMenu(false);
+  }
+});
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape' && nav.classList.contains('open')) {setMenu(false);menu.focus();}
+});
+header.addEventListener('focusout', e => { if (!header.contains(e.relatedTarget)) setMenu(false); });
+matchMedia('(max-width:880px)').addEventListener('change', () => setMenu(false));
+// Старые закладки вели к примерам на главной или в Roadmap.
+function followOldLink(){
+  const key=location.hash.slice(1);
+  if(home && key==='features')location.replace('screens.html');
+  else if(['home','roadmap'].includes(document.body.dataset.page) &&
+    ['bible','notes','books','dictionary','days','stats','storage'].includes(key)){
+    location.replace('screens.html#'+key);
+  }
+}
+followOldLink();
+window.addEventListener('hashchange',followOldLink);
+
+// С диска открываем локальную сборку. На сайте используем выпуск приложения из config.js.
+const release=keliaRelease;
+function releaseBase(){
+  if(location.protocol==='file:' || ['localhost','127.0.0.1'].includes(location.hostname))
+    return '../Kelia-Releases/'+release.tag.replace(/^v/,'')+'/';
+  const repo=keliaRepository();
+  if(repo)return repo+'/releases/download/'+encodeURIComponent(release.tag)+'/';
+  return null;
+}
+const base=releaseBase();
+const exe=one('[data-exe]'),sum=one('[data-sum]');
+one('#checksum').textContent=release.sum;
+if(base){
+  exe.href=base+encodeURIComponent(release.file);
+  sum.href=base+'SHA256SUMS.txt';
+}else{
+  sum.hidden=true;exe.hidden=true;
+  one('#download .small').textContent='Установщик пока не опубликован.';
+}
+// Одна настройка включает сбор на всех страницах. Без неё предлагаем обратную связь.
+const fund=one('#fund-link'),share=one('[data-share]'),feedback=one('#feedback');
+const fundStatus=one('#fund-status');
+// Адреса двух веток Telegram одинаковы на диске и на GitHub Pages.
+if(/^https:\/\/[^\s/]/i.test(release.supportURL) && URL.canParse(release.supportURL)){
+  one('#support-title').textContent='Поддержать мою семью';
+  one('#support-copy').textContent='Если Келья оказалась вам полезна, вы можете помочь моей семье. Спасибо за вашу доброту.';
+  feedback.hidden=true;
+  fund.href=release.supportURL;
+  fund.hidden=false;
+}
+// Не передаём локальные пути или адреса тестового сервера.
+share.hidden=!location.hostname || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+share.onclick=async()=>{
+  const url=new URL('./',location.href).href;
+  try{await navigator.clipboard.writeText(url);fundStatus.textContent='Ссылка на сайт скопирована.';}
+  catch{fundStatus.textContent=url;}
+}
+function showDialog(dialog){
+  if(nav.classList.contains('open')){setMenu(false);menu.focus({preventScroll:true});}
+  if(dialog.id==='support')fundStatus.textContent='';
+  dialog.showModal();
+  dialog.scrollTop=0;
+  dialog.querySelector('[data-close]').focus({preventScroll:true});
+}
+all('[data-download]').forEach(b=>b.onclick=()=>showDialog(one('#download')));
+all('[data-support]').forEach(b=>b.onclick=()=>showDialog(one('#support')));
+all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+all('dialog').forEach(dialog=>{
+  let outside=false;
+  dialog.addEventListener('pointerdown',e=>outside=e.target===dialog);
+  dialog.addEventListener('click',e=>{if(outside&&e.target===dialog)dialog.close()});
+});
+
+// Для Roadmap с обратной связью галерея не нужна.
+if(one('#viewer'))setupScreens();
+function setupScreens(){
+  // Сценарии используют общую галерею. Предыдущий снимок остаётся видимым до загрузки нового.
+  const byId=new Map(screens.map(s=>[s.id,s]));
+  const url=id=>'assets/screens/'+byId.get(id).file;
+  const pad=n=>String(n).padStart(2,'0');
+  // Переход к разделу оставляет доступными и остальные примеры на странице.
+  const jump=one('#jump');
+  if(jump)jump.onchange=()=>{
+    const name=jump.value;
+    jump.selectedIndex=0;
+    location.hash=name;
+    document.getElementById('title-'+name).focus({preventScroll:true});
+  };
+  // Сохраняем выбранный пример при возврате из руководства.
+  function rememberExample(update){
+    history.replaceState({...history.state,...update},'');
+  }
+  all('.story').forEach(story=>{
+    const choices=[...story.querySelectorAll('[data-choice]')],shot=story.querySelector('.screen');
+    let current=0,sequence=0;
+    function select(index){
+      current=(index+choices.length)%choices.length;
+      const scene=byId.get(choices[current].dataset.choice);
+      rememberExample({[story.id]:scene.id});
+      choices.forEach((button,i)=>{
+        button.setAttribute('aria-expanded',String(i===current));
+        document.getElementById(button.getAttribute('aria-controls')).hidden=i!==current;
+      });
+      const request=++sequence;
+      // Нажатие во время загрузки открывает уже выбранный пример.
+      shot.dataset.shot=scene.id;
+      shot.setAttribute('aria-label','Рассмотреть снимок. '+scene.name);
+      shot.classList.add('waiting');
+      const next=new Image();
+      next.alt=scene.alt;
+      const update=()=>{
+        if(sequence!==request)return;
+        shot.querySelector('img').replaceWith(next);
+        shot.classList.remove('waiting');
+      };
+      next.onload=update;
+      next.onerror=()=>{next.alt='Не удалось открыть снимок. '+scene.name;update();};
+      next.src=url(scene.id);
+    }
+    const saved=choices.findIndex(btn=>btn.dataset.choice===history.state?.[story.id]);
+    if(saved>0)select(saved);
+    choices.forEach((b,i)=>b.onclick=()=>{if(current!==i)select(i)});
+  });
+
+  // Масштабируем исходный снимок, чтобы на маленьком экране можно было прочитать текст.
+  const viewer=one('#viewer'),viewport=one('.viewport'),zoomButton=one('[data-zoom]'),large=one('#large');
+  let playlist=[],position=0,reelMode=false,syncReel,activeStory;
+  function zoom(state,x=.5,y=.5){
+    zoomButton.setAttribute('aria-pressed',String(state));
+    zoomButton.setAttribute('aria-label',state?'Уменьшить':'Увеличить');
+    viewport.classList.toggle('zoomed',state);
+    viewport.scrollLeft=x*viewport.scrollWidth-viewport.clientWidth/2;
+    viewport.scrollTop=y*viewport.scrollHeight-viewport.clientHeight/2;
+  }
+  function step(direction){
+    position=(position+direction+playlist.length)%playlist.length;
+    const shot=byId.get(playlist[position]);
+    if (reelMode && direction) syncReel(position);
+    // При закрытии крупного снимка под ним останется тот же пример.
+    if (activeStory && direction)activeStory.querySelector('[data-choice="'+shot.id+'"]').click();
+    zoom(false);
+    large.src=url(shot.id);
+    large.alt=shot.alt;
+    one('#shot-guide').href=shot.guide;
+    one('#shot-guide span').textContent=shot.link;
+    one('#counter').textContent=pad(position+1)+' / '+pad(playlist.length);
+    one('#shot-title').textContent=shot.name;
+    one('#shot-text').textContent=shot.description;
+  }
+  all('[data-shot],[data-open]').forEach(b=>b.onclick=()=>{
+    const id=b.matches('.all-shots')
+      ? one('.track [data-index][tabindex="0"]')?.dataset.shot || b.dataset.open
+      : b.dataset.shot;
+    reelMode=b.hasAttribute('data-index');
+    // Из блока функций листаем примеры только выбранного раздела.
+    activeStory=b.closest('.story');
+    if (reelMode) playlist=all('[data-index]').map(s=>s.dataset.shot);
+    else if (activeStory) playlist=[...activeStory.querySelectorAll('[data-choice]')].map(s=>s.dataset.choice);
+    else playlist=screens.map(s=>s.id);
+    position=playlist.indexOf(id);
+    step(0);
+    showDialog(viewer);
+  });
+  all('[data-step]').forEach(b=>b.onclick=()=>step(Number(b.dataset.step)));
+  zoomButton.onclick=()=>zoom(!viewport.classList.contains('zoomed'));
+  large.onclick=e=>{
+    const r=large.getBoundingClientRect();
+    zoom(!viewport.classList.contains('zoomed'),(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+  };
+  viewer.addEventListener('keydown',e=>{
+    if(viewport.classList.contains('zoomed') && e.target===viewport)return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}
+  });
+  let touch;
+  viewport.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+  viewport.addEventListener('touchend',e=>{
+    if(!touch||viewport.classList.contains('zoomed'))return;
+    const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.4)step(dx<0?1:-1);
+    touch=null;
+  },{passive:true});
+
+
+  // Храним позицию в долях кадра. При смене направления продолжаем с видимого места.
+  function setupReel(){
+    const reel=one('.reel'),track=one('.track'),film=one('.film');
+    const slides=all('[data-index]'),keys=all('[data-jump]'),n=slides.length;
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+    let current=0,destination=0,tick=0,start=0,from=0,drag=null,blockClick=false;
+    const wrap=v=>((v%n)+n)%n;
+    const distance=(item,origin)=>wrap(item-origin+n/2)-n/2;
+    function draw(value){
+      current=value;
+      slides.forEach((slide,i)=>{
+        const slot=distance(i,value),abs=Math.abs(slot);
+        slide.style.visibility=abs>2?'hidden':'';
+        if(abs>2)return;
+        slide.style.setProperty('--slot',slot);
+        const emphasis=.5+.5*Math.cos(Math.PI*Math.min(1,abs));
+        slide.style.setProperty('--size',.92+.08*emphasis);
+        slide.style.opacity=.58+.42*emphasis;
+      });
+    }
+    function announce(index){
+      const focus=track.contains(document.activeElement);
+      slides[index].removeAttribute('aria-hidden');
+      if(focus)slides[index].focus({preventScroll:true});
+      keys.forEach((button,i)=>{
+        const selected=i===index;
+        button.setAttribute('aria-pressed',String(selected));
+        slides[i].tabIndex=selected?0:-1;
+        if(selected)slides[i].removeAttribute('aria-hidden');
+        else slides[i].setAttribute('aria-hidden','true');
+      });
+      one('.caption').textContent=keys[index].getAttribute('aria-label');
+    }
+    function frame(now){
+      const t=Math.min(1,Math.max(0,(now-start)/440));
+      draw(from+(destination-from)*(1-(1-t)**4));
+      tick=t<1?requestAnimationFrame(frame):0;
+    }
+    function go(target,instant=false){
+      cancelAnimationFrame(tick);
+      destination=target;
+      from=current;
+      start=performance.now();
+      announce(wrap(destination));
+      if(instant || reduce.matches || current===destination){
+        draw(destination);
+        tick=0;
+      }else tick=requestAnimationFrame(frame);
+    }
+    const choose=i=>go(destination+distance(i,destination));
+    keys.forEach((btn,i)=>btn.onclick=()=>choose(i));
+    all('[data-shift]').forEach(btn=>btn.onclick=()=>go(destination+Number(btn.dataset.shift)));
+    reel.addEventListener('keydown',e=>{
+      if(e.key!=='ArrowLeft' && e.key!=='ArrowRight')return;
+      e.preventDefault();
+      go(destination+(e.key==='ArrowLeft'?-1:1));
+      if(e.target.hasAttribute('data-jump'))keys[wrap(destination)].focus({preventScroll:true});
+    });
+    // Клик по боковому кадру листает ленту. После жеста не открываем полноэкранный просмотр.
+    track.addEventListener('click',e=>{
+      const slide=e.target.closest('[data-index]');
+      if(!slide)return;
+      if(blockClick && e.detail){e.stopPropagation();blockClick=false;return;}
+      const i=Number(slide.dataset.index);
+      if(i!==wrap(destination)){e.stopPropagation();choose(i);}
+    },true);
+    track.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      blockClick=false;
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,time:e.timeStamp,width:track.clientWidth,active:false,v:0};
+    });
+    track.addEventListener('pointermove',e=>{
+      if(!drag||drag.id!==e.pointerId)return;
+      const dx=e.clientX-drag.x;
+      if(!drag.active){
+        if(Math.abs(dx)<6 || Math.abs(dx)<Math.abs(e.clientY-drag.y))return;
+        drag.active=true;blockClick=true;
+        track.setPointerCapture(e.pointerId);
+        cancelAnimationFrame(tick);
+        film.classList.add('dragging');
+        drag.base=current;
+      }
+      const dt=e.timeStamp-drag.time;
+      if(dt>0)drag.v=(e.clientX-drag.last)/dt;
+      drag.last=e.clientX;drag.time=e.timeStamp;
+      draw(drag.base-dx/drag.width);
+    });
+    function end(e){
+      if(!drag||drag.id!==e.pointerId)return;
+      const d=drag;drag=null;
+      if(!d.active)return;
+      film.classList.remove('dragging');
+      const v=e.type==='pointerup' && e.timeStamp-d.time<90 ? d.v : 0;
+      const push=Math.max(-.55,Math.min(.55,v*170/d.width));
+      const drift=Math.min(1,Math.max(-1,(d.x-d.last)/d.width))*1.48;
+      const dest=Math.round(d.base+drift-push);
+      go(Math.round(d.base)+Math.sign(dest-Math.round(d.base)));
+    }
+    track.addEventListener('pointerup',end);
+    track.addEventListener('pointercancel',end);
+    // На сенсорном экране захват переходит от картинки к ленте. Событие от
+    // картинки всплывает сюда уже в начале свайпа и не должно завершать жест.
+    track.addEventListener('lostpointercapture',e=>{if(e.target===track)end(e);});
+    track.addEventListener('pointerleave',e=>{if(drag && !drag.active && drag.id===e.pointerId)drag=null;});
+    // Горизонтальный свайп трекпада. Вертикальная прокрутка остаётся у страницы.
+    let lastWheel=0;
+    film.addEventListener('wheel',e=>{
+      if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY)||!e.deltaX)return;
+      e.preventDefault();
+      if(e.timeStamp-lastWheel>160 || !lastWheel)go(destination+Math.sign(e.deltaX));
+      lastWheel=e.timeStamp;
+    },{passive:false});
+    draw(0);
+    track.classList.add('ready');
+    // В просмотрщике кадры идут в том же порядке, что и на главной.
+    syncReel=i=>go(destination+distance(i,destination),true);
+    viewer.addEventListener('close',()=>{
+      if(reelMode&&!viewer.open)slides[position].focus({preventScroll:true});
+    });
+  }
+  if(home)setupReel();
+}
