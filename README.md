@@ -1,6 +1,6 @@
 # Сайт Кельи
 
-[Репозиторий Кельи](https://github.com/eltanine/kelia) · [Руководство в PDF](guide/downloads/Kelia_0.1.0_RU.pdf) · [Скачать HTML с поиском](https://github.com/eltanine/kelia-site/raw/refs/heads/main/guide/downloads/Kelia_0.1.0_RU.html)
+[Открыть сайт](https://eltanine.github.io/kelia-site/) · [Репозиторий Кельи](https://github.com/eltanine/kelia) · [Руководство в PDF](guide/downloads/Kelia_0.1.0_RU.pdf) · [Скачать HTML с поиском](https://github.com/eltanine/kelia-site/raw/refs/heads/main/guide/downloads/Kelia_0.1.0_RU.html)
 
 Здесь лежат страницы сайта, снимки Кельи и руководство. Код самого приложения закрыт.
 
@@ -19,7 +19,7 @@
 
 ## Публикация
 
-Для GitHub Pages в репозитории `kelia-site` выберите ветку `main` и корень `/(root)`. Стартовая страница и `.nojekyll` должны лежать в корне.
+GitHub Pages публикует сайт из корня ветки `main` в репозитории `kelia-site`. Стартовая страница и `.nojekyll` должны лежать в корне.
 
 В `config.js` поле `repository` указывает на репозиторий выпусков `eltanine/kelia`. Оттуда сайт берёт установщик, контрольную сумму и адрес Issues. При обновлении версии меняются `tag`, `file` и `sum`. Сверьте номер, размер и описание выпуска на всех четырёх страницах, затем обновите справку и файлы для скачивания.
 

@@ -81,7 +81,11 @@ function showDialog(dialog){
   dialog.scrollTop=0;
   dialog.querySelector('[data-close]').focus({preventScroll:true});
 }
-all('[data-download]').forEach(b=>b.onclick=()=>showDialog(one('#download')));
+// Без JavaScript ссылка внизу страницы ведёт прямо к выпуску на GitHub.
+all('[data-download]').forEach(b=>b.onclick=event=>{
+  event.preventDefault();
+  showDialog(one('#download'));
+});
 all('[data-support]').forEach(b=>b.onclick=()=>showDialog(one('#support')));
 all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 all('dialog').forEach(dialog=>{
