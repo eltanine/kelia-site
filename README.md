@@ -1,12 +1,10 @@
 # Сайт Кельи
 
-[Открыть сайт](https://eltanine.github.io/kelia-site/) · [Скачать Келью](https://github.com/eltanine/kelia/releases/tag/v0.1.0) · [Руководство](https://eltanine.github.io/kelia-site/guide/Kelia_0.1.0_RU.html)
+[Репозиторий Кельи](https://github.com/eltanine/kelia) · [Руководство в PDF](guide/downloads/Kelia_0.1.0_RU.pdf) · [Скачать HTML с поиском](https://github.com/eltanine/kelia-site/raw/refs/heads/main/guide/downloads/Kelia_0.1.0_RU.html)
 
-Здесь хранятся страницы сайта, снимки приложения и справка для чтения в браузере. Установщики и история выпусков находятся в [основном репозитории Кельи](https://github.com/eltanine/kelia).
+Здесь лежат страницы сайта, снимки Кельи и руководство. Код самого приложения закрыт.
 
-По вопросам о сайте и приложении можно [написать в GitHub Issues](https://github.com/eltanine/kelia/issues). В Telegram есть отдельные ветки, где можно [сообщить об ошибке](https://t.me/keliacommunity/8) или [оставить отзыв](https://t.me/keliacommunity/16).
-
-![Конспект и Евангелие от Матфея в одном окне](assets/screens/verse.webp)
+В [GitHub Issues](https://github.com/eltanine/kelia/issues) можно задать вопрос или сообщить об ошибке. [Идеи для Кельи](https://github.com/eltanine/kelia/discussions/categories/ideas) обсуждаем отдельно. В Telegram есть ветки для [ошибок](https://t.me/keliacommunity/8) и [отзывов](https://t.me/keliacommunity/16).
 
 ## Как устроен сайт
 
