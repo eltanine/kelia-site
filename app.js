@@ -150,6 +150,36 @@ function setupScreens(){
     choices.forEach((b,i)=>b.onclick=()=>{if(current!==i)select(i)});
   });
 
+  // Выбор роли меняет текст, снимок и ссылку на инструкцию одновременно.
+  const roles=one('.audiences');
+  if(roles){
+    const tabs=[...roles.querySelectorAll('[role=tab]')];
+    const panels=tabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+    function selectRole(index,save=true){
+      tabs.forEach((tab,i)=>{
+        tab.tabIndex=i===index?0:-1;
+        tab.setAttribute('aria-selected',String(i===index));
+        panels[i].inert=i!==index;
+        panels[i].setAttribute('aria-hidden',String(i!==index));
+      });
+      if(save)rememberExample({audience:tabs[index].dataset.choice});
+    }
+    const saved=tabs.findIndex(tab=>tab.dataset.choice===history.state?.audience);
+    if(saved>0)selectRole(saved,false);
+    tabs.forEach((tab,i)=>{
+      tab.onclick=()=>selectRole(i);
+      tab.onkeydown=e=>{
+        if(e.altKey||e.ctrlKey||e.metaKey)return;
+        const key={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+        if(key===undefined)return;
+        e.preventDefault();
+        const next=(key+tabs.length)%tabs.length;
+        selectRole(next);
+        tabs[next].focus();
+      };
+    });
+  }
+
   // Масштабируем исходный снимок, чтобы на маленьком экране можно было прочитать текст.
   const viewer=one('#viewer'),viewport=one('.viewport'),zoomButton=one('[data-zoom]'),large=one('#large');
   let playlist=[],position=0,reelMode=false,syncReel,activeStory;
@@ -181,7 +211,7 @@ function setupScreens(){
       : b.dataset.shot;
     reelMode=b.hasAttribute('data-index');
     // Из блока функций листаем примеры только выбранного раздела.
-    activeStory=b.closest('.story');
+    activeStory=b.closest('.story, .audiences');
     if (reelMode) playlist=all('[data-index]').map(s=>s.dataset.shot);
     else if (activeStory) playlist=[...activeStory.querySelectorAll('[data-choice]')].map(s=>s.dataset.choice);
     else playlist=screens.map(s=>s.id);
@@ -329,6 +359,10 @@ function setupScreens(){
     syncReel=i=>go(destination+distance(i,destination),true);
     viewer.addEventListener('close',()=>{
       if(reelMode&&!viewer.open)slides[position].focus({preventScroll:true});
+      // При листании в диалоге прежний снимок мог стать скрытым.
+      if(roles && activeStory===roles && !viewer.open){
+        roles.querySelector('.role-example:not([inert]) .screen')?.focus({preventScroll:true});
+      }
     });
   }
   if(home)setupReel();
