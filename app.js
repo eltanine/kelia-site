@@ -333,3 +333,30 @@ function setupScreens(){
   }
   if(home)setupReel();
 }
+
+// Переключатель работает только внутри примера и не перехватывает стрелки галереи.
+function setupNoteExample(){
+  const group=one('.note-switch');
+  if(!group)return;
+  const buttons=[...group.querySelectorAll('button')];
+  const views=buttons.map(button=>document.getElementById(button.getAttribute('aria-controls')));
+  function select(index){
+    buttons.forEach((button,i)=>{
+      button.setAttribute('aria-pressed',String(i===index));
+      views[i].setAttribute('aria-hidden',String(i!==index));
+      views[i].inert=i!==index;
+    });
+  }
+  buttons.forEach((button,i)=>{
+    button.addEventListener('click',()=>select(i));
+    button.addEventListener('keydown',e=>{
+      if(e.altKey || e.metaKey || e.ctrlKey || !['ArrowLeft','ArrowRight'].includes(e.key))return;
+      e.preventDefault();
+      const next=(i+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length;
+      select(next);
+      buttons[next].focus({preventScroll:true});
+    });
+  });
+  group.hidden=false;
+}
+if(home)setupNoteExample();
