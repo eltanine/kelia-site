@@ -221,6 +221,25 @@ dialog[open]{animation:show .2s ease-out}
 .modal h2{font-size:26px}
 .modal p{font-size:15px;line-height:1.56;margin-top:16px;color:#d3d1cf}
 .modal .small{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+/* Пояснение к запуску видно до скачивания на всех страницах. */
+#download .modal-copy>img{margin-bottom:16px}
+#download h2+p{margin-top:6px;color:var(--muted)}
+.install-help{margin-top:18px;border-left:2px solid var(--gold);padding-left:15px}
+.install-help p{margin-top:8px;font-size:14px}
+.install-help strong{font-weight:600;color:var(--paper)}
+.install-help .guide-link{margin-top:8px}
+#download .small+.small{margin-top:9px}
+#download .primary{margin-top:16px}
+#download .install{margin-top:14px}
+@media(max-width:480px),(max-height:690px){
+ #download .modal-copy{padding:20px}
+ #download .modal-copy>img{width:34px;height:34px;margin:0 0 8px -3px}
+ #download .install-help{margin-top:12px;padding-left:11px}
+ #download .install-help p{line-height:1.43}
+ #download .install-help+.small{margin-top:12px}
+ #download .primary{margin-top:12px}
+ #download h2{font-size:23px}
+}
 #fund-status:empty{display:none}
 /* Название сервиса помещается рядом с действием и в списке, и в окне поддержки. */
 .community-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:12px}
