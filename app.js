@@ -99,7 +99,15 @@ if(one('#viewer'))setupScreens();
 function setupScreens(){
   // Сценарии используют общую галерею. Предыдущий снимок остаётся видимым до загрузки нового.
   const byId=new Map(screens.map(s=>[s.id,s]));
-  const url=id=>'assets/screens/'+byId.get(id).file;
+  // Примеры для аудиторий листаются отдельно и не меняют состав общей галереи.
+  all('.role-example').forEach(panel=>{
+    const shot=panel.querySelector('[data-shot]');
+    const guide=panel.querySelector('.guide-link');
+    const alt=shot.querySelector('img').alt;
+    const {shot:id,title,full}=shot.dataset;
+    byId.set(id,{id,name:title,alt,description:alt,full,guide:guide.href,link:guide.textContent.trim()});
+  });
+  const url=id=>byId.get(id).full || 'assets/screens/'+byId.get(id).file;
   const pad=n=>String(n).padStart(2,'0');
   // Переход к разделу оставляет доступными и остальные примеры на странице.
   const jump=one('#jump');

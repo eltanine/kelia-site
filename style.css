@@ -439,52 +439,53 @@ body[data-page="roadmap"] .post p{text-wrap:balance}
  }
 }
 
-/* Иллюстрации обозначают роль. В каждом примере видна та же глава Евангелия. */
-.audiences{border-top:1px solid var(--hair);padding-block:clamp(60px,5.6vw,86px)}
+/* Значки Lucide наследуют цвет вкладки, как в переключателе функций. */
+.audiences{border-top:1px solid var(--hair);padding-block:clamp(58px,5vw,80px)}
 .audiences+.start{margin-top:0}
-.audience-intro{display:grid;grid-template-columns:55% minmax(0,1fr);gap:6%;align-items:center}
-.audience-intro p{color:var(--muted);line-height:1.5;max-width:32em;text-wrap:pretty}
-.audiences h2{font-size:clamp(33px,3.45vw,50px);letter-spacing:-.05em;text-wrap:balance}
-.role-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.35vw,20px);margin:clamp(28px,2.8vw,42px) 0 clamp(38px,3.6vw,54px)}
-.role-tabs button{display:flex;align-items:center;gap:clamp(12px,1.4vw,22px);text-align:left;padding:16px clamp(14px,1.65vw,26px);border:1px solid var(--hair);border-radius:16px;background:rgb(255 255 255/.022);color:#cacacf;font-weight:500;font-size:clamp(16px,1.37vw,20px);line-height:1.35;letter-spacing:-.03em;transition:background-color .18s,border-color .18s,color .18s}
-.role-tabs img{width:clamp(62px,5.8vw,85px);flex:none;filter:saturate(.77);transition:transform .22s ease-out,filter .22s}
+.audience-intro{display:grid;grid-template-columns:44% 1fr;gap:5%;align-items:center}
+.audience-intro p{color:var(--muted);line-height:1.55;max-width:38em;text-wrap:pretty}
+.audiences h2{font-size:clamp(33px,3.3vw,48px);letter-spacing:-.05em;text-wrap:balance}
+.role-tabs{display:grid;grid-template-columns:1fr .96fr 1.24fr;gap:12px;margin:clamp(28px,3vw,42px) 0 clamp(32px,3.6vw,52px)}
+.role-tabs button{display:flex;align-items:center;gap:16px;text-align:left;padding:16px clamp(14px,1.65vw,24px);border:1px solid var(--hair);border-radius:14px;background:rgb(255 255 255/.018);color:var(--muted);font-weight:500;font-size:clamp(16px,1.24vw,18px);line-height:1.35;letter-spacing:-.025em;text-wrap:balance;transition:background-color .18s,border-color .18s,color .18s}
+#role-books{--symbol:url("assets/role-books.svg?v=2")}
+#role-church{--symbol:url("assets/role-church.svg?v=2")}
+#role-board{--symbol:url("assets/role-board.svg?v=2")}
+.role-tabs i{flex:none;width:28px;aspect-ratio:1;mask:var(--symbol) center/contain no-repeat;background:currentColor}
 .role-tabs .role-short{display:none}
-.role-tabs button:hover{background-color:rgb(255 255 255/.052);color:var(--paper)}
-.role-tabs button[aria-selected=true]{border-color:rgb(239 196 124/.58);background:radial-gradient(ellipse at 8% 90%,rgb(239 196 124/.09),transparent 75%),rgb(239 196 124/.043);color:#ffe7be}
-.role-tabs button[aria-selected=true] img,.role-tabs button:hover img{filter:none;transform:translateY(-2px)}
-/* Общая ячейка резервирует высоту самой длинной истории даже до загрузки снимка. */
+.role-tabs button:hover{background-color:rgb(255 255 255/.05);color:var(--paper)}
+.role-tabs button[aria-selected=true]{border-color:rgb(239 196 124/.48);background:rgb(239 196 124/.065);color:var(--paper)}
+.role-tabs button[aria-selected=true] i{color:var(--gold)}
+/* Высоту задаёт самый длинный текст. Снимки и начало следующего раздела остаются на месте. */
 .role-examples{display:grid;grid-template-columns:minmax(0,1fr)}
-.role-example{grid-area:1/1;display:grid;grid-template-columns:55% minmax(0,1fr);gap:6%;align-items:center;transition:opacity .19s ease-out,transform .22s ease-out}
+.role-example{grid-area:1/1;display:grid;grid-template-columns:54% minmax(0,1fr);gap:5%;align-items:center;transition:opacity .19s ease-out,transform .22s ease-out}
 .role-example[aria-hidden=true]{visibility:hidden;pointer-events:none;opacity:.15;transform:translateY(5px);transition:none}
 .role-example .screen{grid-area:1/1;min-width:0}
 .role-example .screen img{aspect-ratio:1.6}
-.role-text{grid-area:1/2;align-self:start;padding-top:clamp(0px,12vw - 134px,40px);min-width:0;max-width:29em}
-.role-context{font-size:14px;color:var(--gold);font-weight:500;letter-spacing:-.012em}
-.role-text h3{font-size:clamp(26px,2.45vw,36px);line-height:1.15;letter-spacing:-.04em;margin:10px 0 20px;text-wrap:balance}
-.role-text p:not(.role-context){font-size:clamp(16px,1.18vw,18px);color:var(--muted);line-height:1.58;text-wrap:pretty}
+.role-text{grid-area:1/2;align-self:start;min-width:0;max-width:33em}
+.role-text h3{font-size:clamp(24px,2.16vw,32px);line-height:1.15;letter-spacing:-.04em;margin-bottom:18px;text-wrap:balance}
+.role-text p{font-size:clamp(16px,1.18vw,18px);color:var(--muted);line-height:1.53;text-wrap:pretty}
+.role-text strong{font-weight:500;color:var(--paper)}
 .role-text p+p{margin-top:13px}
-.role-text .guide-link{margin-top:12px;min-height:44px;font-size:15px}
+.role-text .guide-link{margin-top:9px;min-height:44px;font-size:15px}
 @media(max-width:1120px){
- .audience-intro,.role-example{grid-template-columns:52% minmax(0,1fr);gap:4%}
+ .role-example{grid-template-columns:50% minmax(0,1fr);gap:4%}
  .role-tabs button{padding-inline:14px;gap:10px}
- .role-tabs img{width:55px}
+ .role-tabs i{width:24px}
 }
 @media(max-width:880px){
  .audience-intro{grid-template-columns:1fr;gap:14px}
- .role-tabs button{flex-direction:column;justify-content:center;text-align:center;padding:14px 4px;font-size:15px;gap:7px}
- .role-example{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;gap:20px;align-items:start}
- .role-text{grid-area:1/1;max-width:40em}
- .role-example .screen{grid-area:2/1}
- .role-text h3{margin:6px 0 13px}
+ .role-tabs button{flex-direction:column;justify-content:center;text-align:center;padding:14px 6px;font-size:15px;gap:9px}
+ .role-example{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px;align-items:start}
+ .role-text{grid-area:2/1;max-width:44em}
+ .role-text h3{margin-bottom:13px}
  .role-example .guide-link{margin-top:5px}
- .role-tabs{margin:24px 0 30px}
+ .role-tabs{margin:24px 0 28px}
 }
 @media(max-width:640px){
- .role-tabs{gap:8px}
+ .role-tabs{gap:7px;grid-template-columns:1fr 1.18fr 1fr}
  .role-tabs button{border-radius:12px;font-size:14px;padding:12px 2px}
  .role-tabs button span:first-of-type{display:none}
  .role-tabs .role-short{display:inline}
- .role-tabs img{width:50px}
  .audiences{padding-block:54px}
  .audiences h2{font-size:clamp(29px,6.4vw,35px)}
  .audience-intro p{font-size:15px}
@@ -492,9 +493,7 @@ body[data-page="roadmap"] .post p{text-wrap:balance}
 @media(max-width:380px){
  .role-tabs{gap:5px}
  .role-tabs button{font-size:12px}
- .role-tabs img{width:45px}
 }
-
 /* Пять коротких маршрутов к статьям из руководства. */
 .start{margin-top:clamp(90px,9vw,144px);padding-block:clamp(66px,6.5vw,102px);border-block:1px solid var(--hair);display:grid;grid-template-columns:36% 1fr;gap:9%;align-items:start}
 .start-copy>p{font-size:17px;color:var(--muted);margin:20px 0 26px;text-wrap:pretty;max-width:23em}

@@ -21,10 +21,10 @@
 <!-- Цвет значка вкладки выбирает браузер. Сайт всегда использует белый знак на тёмном фоне. -->
 <link rel="icon" type="image/svg+xml" href="assets/brand/kelia-black.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="assets/brand/kelia-white.svg" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=roles-1">
+<link rel="stylesheet" href="style.css?v=roles-2">
 <script defer src="config.js?v=1fc061bd0e34"></script>
 <script defer src="screens.js?v=gallery-3"></script>
-<script defer src="app.js?v=roles-1"></script>
+<script defer src="app.js?v=roles-2"></script>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">К содержанию</a>
@@ -95,52 +95,58 @@
 <section class="audiences shell" id="audiences" aria-labelledby="audience-title">
  <div class="audience-intro">
   <h2 id="audience-title">Кому пригодится Келья</h2>
-  <p>Как связать Писание, толкования отцов Церкви и&nbsp;свои заметки? Покажем на&nbsp;примере Нагорной проповеди.</p>
+  <p>Келья — это бесшовное цифровое пространство, где Слово Божие, богословская традиция и&nbsp;ваши личные размышления соединяются в&nbsp;единый живой организм мысли.</p>
  </div>
  <div class="role-tabs" role="tablist" aria-label="Для кого показать пример">
-  <button type="button" role="tab" id="role-books" data-choice="comment" aria-label="Студентам духовных семинарий" aria-controls="task-books" aria-selected="true">
-   <img src="assets/role-books.svg" width="96" height="88" alt="">
-   <span>Студентам<br> духовных семинарий</span><span class="role-short">Студентам</span>
+  <button type="button" role="tab" id="role-books" data-choice="role-study" aria-label="Студенты духовных семинарий" aria-controls="task-books" aria-selected="true">
+   <i aria-hidden="true"></i>
+   <span>Студенты духовных семинарий</span><span class="role-short">Студенты</span>
   </button>
-  <button type="button" role="tab" id="role-church" data-choice="paired" aria-label="Священникам и диаконам" aria-controls="task-church" aria-selected="false" tabindex="-1">
-   <img src="assets/role-church.svg" width="96" height="88" alt="">
-   <span>Священникам<br> и диаконам</span><span class="role-short">Духовенству</span>
+  <button type="button" role="tab" id="role-church" data-choice="role-sermon" aria-label="Священники и диаконы" aria-controls="task-church" aria-selected="false" tabindex="-1">
+   <i aria-hidden="true"></i>
+   <span>Священники и диаконы</span><span class="role-short">Духовенство</span>
   </button>
-  <button type="button" role="tab" id="role-board" data-choice="board" aria-label="Преподавателям и катехизаторам" aria-controls="task-board" aria-selected="false" tabindex="-1">
-   <img src="assets/role-board.svg" width="96" height="88" alt="">
-   <span>Преподавателям<br> и катехизаторам</span><span class="role-short">Педагогам</span>
+  <button type="button" role="tab" id="role-board" data-choice="role-lesson" aria-label="Преподаватели воскресных школ и катехизаторы" aria-controls="task-board" aria-selected="false" tabindex="-1">
+   <i aria-hidden="true"></i>
+   <span>Преподаватели воскресных школ и катехизаторы</span><span class="role-short">Педагоги</span>
   </button>
  </div>
  <div class="role-examples">
   <div class="role-example" id="task-books" role="tabpanel" aria-labelledby="role-books">
    <div class="role-text">
-    <p class="role-context">Семинар по Новому Завету</p>
-    <h3>Что значит «нищие духом»?</h3>
-    <p>Откройте Мф&nbsp;5:3, а&nbsp;рядом с&nbsp;ним — толкование Феофилакта Болгарского. Сравните его объяснение с&nbsp;тем, что записали на&nbsp;лекции.</p>
-    <p>Соберите стих, цитаты из&nbsp;книг и&nbsp;свои вопросы в&nbsp;одном конспекте. Перед зачётом по&nbsp;ссылке можно вернуться к&nbsp;нужному абзацу книги.</p>
+    <h3>Семинар по догматике</h3>
+    <p>Колоссальный объём разрозненной информации, хаос в&nbsp;конспектах и&nbsp;постоянный стресс при подготовке к&nbsp;семинарам, зачётам и&nbsp;экзаменам.</p>
+    <p>Студенту нужно одновременно держать в&nbsp;голове Библию, творения отцов Церкви, догматику и&nbsp;свои конспекты лекций.</p>
+    <p>Функция связывания сущностей позволяет за&nbsp;пару минут собрать в&nbsp;заметке раскиданные по&nbsp;разным темам мысли, цитаты и&nbsp;выдержки из&nbsp;Писания в&nbsp;единый структурированный каркас. Всё это в&nbsp;одном приложении, без ручного перекапывания папок на&nbsp;компьютере.</p>
     <a class="guide-link" href="guide/Kelia_0.1.0_RU.html#ch-docs-guides-books">Как собрать цитаты в конспект <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
    </div>
-   <button class="screen" data-shot="comment" aria-label="Рассмотреть снимок. Толкование рядом с Евангелием"><img draggable="false" loading="lazy" width="1280" height="800" src="assets/screens/showcase/comment-1280.webp" srcset="assets/screens/showcase/comment-1024.webp 1024w, assets/screens/showcase/comment-1152.webp 1152w, assets/screens/showcase/comment-1280.webp 1280w, assets/screens/showcase/comment.webp 2720w" sizes="(max-width: 880px) 91vw, min(49vw, 704px)" alt="Толкование к выбранному месту справа от текста Евангелия"><span class="enlarge"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg></span></button>
+   <button class="screen" data-shot="role-study" data-title="Воплощение Слова" data-full="assets/screens/showcase/role-study.webp" aria-label="Рассмотреть снимок. Воплощение Слова">
+    <img draggable="false" loading="lazy" decoding="async" width="1280" height="800" src="assets/screens/showcase/role-study-1280.webp" srcset="assets/screens/showcase/role-study-1280.webp 1280w, assets/screens/showcase/role-study.webp 2560w" sizes="(max-width: 880px) 91vw, min(49vw, 704px)" alt="Конспект со ссылками на лекцию по христологии и толкование Феофилакта Болгарского. Справа открыт стих Ин 1:14.">
+    <span class="enlarge"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg></span></button>
   </div>
   <div class="role-example" id="task-church" role="tabpanel" aria-labelledby="role-church" aria-hidden="true" inert>
    <div class="role-text">
-    <p class="role-context">Подготовка к проповеди</p>
-    <h3>Что я уже говорил об&nbsp;этом отрывке?</h3>
-    <p>В&nbsp;Святцах откройте «Чтения дня» и&nbsp;выберите службу. Нажмите «Мои заметки», чтобы найти конспекты, в&nbsp;которых вы уже ссылались на&nbsp;этот отрывок.</p>
-    <p>Перечитайте отрывок рядом с&nbsp;прошлой проповедью. На&nbsp;каких словах хочется остановиться сегодня? Запишите эту мысль в&nbsp;заметке к&nbsp;стиху.</p>
+    <h3>Проповедь на Преображение</h3>
+    <p>Используя Святцы с&nbsp;привязкой к&nbsp;чтениям дня, священник может быстро освежить в&nbsp;памяти зачало, посмотреть свои прошлые заметки по&nbsp;этому отрывку, сделать набросок главной мысли будущей проповеди и&nbsp;сохранить его в&nbsp;единой базе.</p>
+    <p>Со&nbsp;временем у&nbsp;священника накапливается личная библиотека ответов, цитат и&nbsp;толкований. Она всегда под рукой. Нужные материалы мгновенно находятся по&nbsp;связям и&nbsp;не&nbsp;теряются в&nbsp;блокнотах или закладках браузера.</p>
     <a class="guide-link" href="guide/Kelia_0.1.0_RU.html#ch-docs-guides-sermon">От чтения дня до конспекта проповеди <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
    </div>
-   <button class="screen" data-shot="paired" aria-label="Рассмотреть снимок. Писание и конспект рядом"><img draggable="false" loading="lazy" decoding="async" width="1280" height="800" src="assets/screens/showcase/paired-1280.webp" srcset="assets/screens/showcase/paired-1024.webp 1024w, assets/screens/showcase/paired-1152.webp 1152w, assets/screens/showcase/paired-1280.webp 1280w, assets/screens/showcase/paired.webp 2560w" sizes="(max-width: 880px) 91vw, min(49vw, 704px)" alt="Конспект о заповедях блаженства и выделенный стих Мф 5:3 в Евангелии от Матфея"><span class="enlarge"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg></span></button>
+   <button class="screen" data-shot="role-sermon" data-title="Слово на Преображение" data-full="assets/screens/showcase/role-sermon.webp" aria-label="Рассмотреть снимок. Слово на Преображение">
+    <img draggable="false" loading="lazy" decoding="async" width="1280" height="800" src="assets/screens/showcase/role-sermon-1280.webp" srcset="assets/screens/showcase/role-sermon-1280.webp 1280w, assets/screens/showcase/role-sermon.webp 2560w" sizes="(max-width: 880px) 91vw, min(49vw, 704px)" alt="Слева набросок проповеди и ссылки на записи за два прошлых года. Справа чтение дня из Святцев — Мф 17:1–9.">
+    <span class="enlarge"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg></span></button>
   </div>
   <div class="role-example" id="task-board" role="tabpanel" aria-labelledby="role-board" aria-hidden="true" inert>
    <div class="role-text">
-    <p class="role-context">Воскресная школа и катехизация</p>
-    <h3>Кто первым пойдёт мириться?</h3>
-    <p>В&nbsp;центре доски поместите слова Христа о&nbsp;миротворцах (Мф&nbsp;5:9). Рядом добавьте отрывок из&nbsp;толкования и&nbsp;вопрос для обсуждения.</p>
-    <p>Например, двое друзей поссорились. Оба уверены, что правы. С&nbsp;чего начать разговор? Соедините карточки стрелками, чтобы наметить ход беседы.</p>
+    <h3>Кто мой ближний?</h3>
+    <p>Одна из&nbsp;главных сложностей — придать глубокому богословскому материалу понятную, структурированную форму, чтобы объяснить его детям или взрослым оглашаемым.</p>
+    <p>В&nbsp;заметке или на&nbsp;интерактивной доске можно выстроить логическую цепочку.</p>
+    <p><strong>Тема урока&nbsp;→ цитата из&nbsp;Евангелия&nbsp;→ святоотеческое толкование&nbsp;→ пример из&nbsp;жизни.</strong></p>
+    <p>Это помогает не&nbsp;просто «читать лекцию», а&nbsp;строить живой, аргументированный диалог с&nbsp;аудиторией.</p>
     <a class="guide-link" href="guide/Kelia_0.1.0_RU.html#ch-docs-guides-lesson">Как подготовить занятие на доске <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
    </div>
-   <button class="screen" data-shot="board" aria-label="Рассмотреть снимок. План беседы на доске"><img draggable="false" loading="lazy" decoding="async" width="1280" height="800" src="assets/screens/showcase/board-1280.webp" srcset="assets/screens/showcase/board-1024.webp 1024w, assets/screens/showcase/board-1152.webp 1152w, assets/screens/showcase/board-1280.webp 1280w, assets/screens/showcase/board.webp 2560w" sizes="(max-width: 880px) 91vw, min(49vw, 704px)" alt="Вопросы к встрече и связи между карточками на доске"><span class="enlarge"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg></span></button>
+   <button class="screen" data-shot="role-lesson" data-title="Притча о добром самарянине" data-full="assets/screens/showcase/role-lesson.webp" aria-label="Рассмотреть снимок. Притча о добром самарянине">
+    <img draggable="false" loading="lazy" decoding="async" width="1280" height="800" src="assets/screens/showcase/role-lesson-1280.webp" srcset="assets/screens/showcase/role-lesson-1280.webp 1280w, assets/screens/showcase/role-lesson.webp 2560w" sizes="(max-width: 880px) 91vw, min(49vw, 704px)" alt="На доске связаны стих Лк 10:37, слова Феофилакта Болгарского и вопрос для обсуждения в классе. Как пригласить новенького в игру?">
+    <span class="enlarge"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg></span></button>
   </div>
  </div>
 </section>
