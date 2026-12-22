@@ -385,12 +385,37 @@ body[data-page="roadmap"] .post p{text-wrap:balance}
 .note-views{display:grid;grid-template-columns:minmax(0,1fr);margin-block:clamp(22px,2vw,30px)}
 .note-views>div{grid-area:1/1;overflow-wrap:anywhere;transition:opacity .16s ease-out}
 .note-views>div[aria-hidden=true]{visibility:hidden;opacity:.4;transition:none}
-#note-reading h3{font-size:clamp(21px,1.8vw,27px);line-height:1.2;letter-spacing:-.036em}
-#note-reading p{font-size:clamp(15px,1.18vw,17px);line-height:1.55;max-width:34em}
-#note-reading p:first-of-type{color:var(--muted);font-size:14px;margin:7px 0 16px}
-#note-reading strong{font-weight:600}
+/* Размеры, цвета и отступы фрагмента совпадают с заметкой в LiveEditor. */
+#note-reading{--c-cream:243 233 210;--c-muted:138 134 120;--c-gold:212 175 55;--t-link:#e8c766;color:rgb(var(--c-cream));font-size:1rem;line-height:1.65;letter-spacing:-.008em}
+#note-reading h3{font-size:1.375rem;line-height:1.3;letter-spacing:-.023em;padding-bottom:.35em}
+#note-reading blockquote{margin:1.65em 0;padding-inline:14px;border-inline-start:2px solid rgb(var(--c-muted)/.65)}
+/* В примере плашка только показывает вид ссылки в приложении. */
+#note-reading .biblelink {
+  display: inline;
+  white-space: nowrap;
+  padding: .06em .45em .06em 1.45em;
+  margin: 0 .1em;
+  border-radius: .55em;
+  color: var(--t-link);
+  background: rgb(var(--c-gold) / .1);
+  box-shadow: inset 0 0 0 1px rgb(var(--c-gold) / .2);
+  font-feature-settings: "tnum";
+  position: relative}
+
+#note-reading .biblelink:before {
+  content: "";
+  position: absolute;
+  left: .5em;
+  top: 50%;
+  width: .78em;
+  height: .78em;
+  transform: translateY(-50%);
+  background: currentColor;
+  opacity: .85;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v14'/%3E%3Cpath d='M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v14'/%3E%3Cpath d='M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/%3E%3C/svg%3E") center / contain no-repeat}
 #note-source{font:400 clamp(14px,1.1vw,16px)/1.55 Consolas,"Liberation Mono",monospace;letter-spacing:0}
-#note-source p+p{margin-top:1em}
+#note-source pre{font:inherit;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 #note-source span{color:var(--gold)}
 .note-example figcaption{display:flex;gap:7px;color:var(--dim);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
 .note-example figcaption .ico{margin-top:.13em}

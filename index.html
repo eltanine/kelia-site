@@ -21,7 +21,7 @@
 <!-- Цвет значка вкладки выбирает браузер. Сайт всегда использует белый знак на тёмном фоне. -->
 <link rel="icon" type="image/svg+xml" href="assets/brand/kelia-black.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="assets/brand/kelia-white.svg" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=notes-1">
+<link rel="stylesheet" href="style.css?v=notes-2">
 <script defer src="config.js?v=1fc061bd0e34"></script>
 <script defer src="screens.js?v=gallery-3"></script>
 <script defer src="app.js?v=notes-1"></script>
@@ -75,16 +75,18 @@
    <button type="button" aria-controls="note-source" aria-pressed="false">В файле .md</button>
   </div>
   <div class="note-views">
+   <!-- Один фрагмент из редактора Кельи и его исходный Markdown. -->
    <div id="note-reading">
     <h3>О добром самарянине</h3>
-    <p>Лк 10:25–37</p>
-    <p><strong>В субботу</strong> зайду к Николаю Петровичу. Надо спросить, что ему купить в аптеке.</p>
+    <blockquote>Он сказал: оказавший ему милость. Тогда Иисус сказал ему: иди, и ты поступай так же.<br><span class="biblelink">Лк 10:37</span></blockquote>
+    <p><strong>В субботу</strong> зайду к Николаю Петровичу. Спрошу, что купить в аптеке.</p>
    </div>
-   <div id="note-source" aria-hidden="true" inert>
-    <p><span>## </span>О добром самарянине</p>
-    <p>Лк 10:25–37</p>
-    <p><span>**</span>В субботу<span>**</span> зайду к Николаю Петровичу. Надо спросить, что ему купить в аптеке.</p>
-   </div>
+   <div id="note-source" aria-hidden="true" inert><pre><span>## </span>О добром самарянине
+
+<span>&gt; </span>Он сказал: оказавший ему милость. Тогда Иисус сказал ему: иди, и ты поступай так же.
+<span>&gt; </span><span>[[</span>Библия: Лк 10:37<span>]]</span>
+
+<span>**</span>В субботу<span>**</span> зайду к Николаю Петровичу. Спрошу, что купить в аптеке.</pre></div>
   </div>
   <figcaption><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg>Чтение Евангелия.md · Фрагмент</figcaption>
  </figure>
