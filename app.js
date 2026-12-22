@@ -99,13 +99,59 @@ if(one('#viewer'))setupScreens();
 function setupScreens(){
   // Сценарии используют общую галерею. Предыдущий снимок остаётся видимым до загрузки нового.
   const byId=new Map(screens.map(s=>[s.id,s]));
-  // Примеры для аудиторий листаются отдельно и не меняют состав общей галереи.
-  all('.role-example').forEach(panel=>{
-    const shot=panel.querySelector('[data-shot]');
-    const guide=panel.querySelector('.guide-link');
-    const alt=shot.querySelector('img').alt;
-    const {shot:id,title,full}=shot.dataset;
-    byId.set(id,{id,name:title,alt,description:alt,full,guide:guide.href,link:guide.textContent.trim()});
+  // У каждой аудитории своя последовательность. Окно просмотра использует тот же порядок.
+  const galleries=new Map();
+  all('.role-gallery').forEach(gallery=>{
+    const button=gallery.querySelector('.screen');
+    const frames=[...button.querySelectorAll('[data-frame]')];
+    const ids=frames.map(img=>img.dataset.frame);
+    const guide=gallery.closest('.role-example').querySelector('.guide-link');
+    const caption=gallery.querySelector('.role-caption');
+    const key=ids[0];
+    frames.forEach(img=>{
+      const {frame:id,title,full}=img.dataset;
+      // У схем и таблиц есть свои разделы в том же руководстве.
+      const target=new URL(guide.href);
+      if(img.dataset.help)target.hash='ch-docs-modules-'+img.dataset.help;
+      byId.set(id,{id,name:title,alt:img.alt,description:img.alt,full,guide:target.href,link:img.dataset.link || guide.textContent.trim()});
+    });
+    let current=0;
+    function select(index,save=true){
+      current=(index+frames.length)%frames.length;
+      const img=frames[current];
+      const id=ids[current];
+      button.dataset.shot=id;
+      button.setAttribute('aria-label','Рассмотреть снимок. '+img.dataset.title);
+      caption.firstElementChild.textContent=(current+1)+' / '+frames.length;
+      caption.lastElementChild.textContent=img.dataset.title;
+      if(save)rememberExample({[key]:id});
+      // Пока приходит новый файл, оставляем на месте предыдущий кадр.
+      const show=()=>{
+        if(ids[current]!==id)return;
+        frames.forEach(frame=>frame.hidden=frame!==img);
+        button.classList.remove('waiting');
+      };
+      if(img.complete && img.naturalWidth)show();
+      else{
+        button.classList.add('waiting');
+        img.loading='eager';
+        img.decode().then(show,show);
+      }
+    }
+    galleries.set(gallery,{ids,select});
+    const saved=ids.indexOf(history.state?.[key]);
+    if(saved>0)select(saved,false);
+    gallery.querySelectorAll('[data-frame-step]').forEach(b=>{
+      b.onclick=()=>select(current+Number(b.dataset.frameStep));
+    });
+    gallery.onkeydown=e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey)return;
+      const next={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:frames.length-1}[e.key];
+      if(next===undefined)return;
+      e.preventDefault();
+      select(next);
+    };
+    swipe(button,delta=>select(current+delta));
   });
   const url=id=>byId.get(id).full || 'assets/screens/'+byId.get(id).file;
   const pad=n=>String(n).padStart(2,'0');
@@ -190,7 +236,7 @@ function setupScreens(){
 
   // Масштабируем исходный снимок, чтобы на маленьком экране можно было прочитать текст.
   const viewer=one('#viewer'),viewport=one('.viewport'),zoomButton=one('[data-zoom]'),large=one('#large');
-  let playlist=[],position=0,reelMode=false,syncReel,activeStory;
+  let playlist=[],position=0,reelMode=false,syncReel,activeStory,activeGallery;
   function zoom(state,x=.5,y=.5){
     zoomButton.setAttribute('aria-pressed',String(state));
     zoomButton.setAttribute('aria-label',state?'Уменьшить':'Увеличить');
@@ -203,6 +249,7 @@ function setupScreens(){
     const shot=byId.get(playlist[position]);
     if (reelMode && direction) syncReel(position);
     // При закрытии крупного снимка под ним останется тот же пример.
+    if (activeGallery && direction)activeGallery.select(position);
     if (activeStory && direction)activeStory.querySelector('[data-choice="'+shot.id+'"]').click();
     zoom(false);
     large.src=url(shot.id);
@@ -219,8 +266,10 @@ function setupScreens(){
       : b.dataset.shot;
     reelMode=b.hasAttribute('data-index');
     // Из блока функций листаем примеры только выбранного раздела.
-    activeStory=b.closest('.story, .audiences');
+    activeStory=b.closest('.story');
+    activeGallery=galleries.get(b.closest('.role-gallery'));
     if (reelMode) playlist=all('[data-index]').map(s=>s.dataset.shot);
+    else if (activeGallery) playlist=activeGallery.ids;
     else if (activeStory) playlist=[...activeStory.querySelectorAll('[data-choice]')].map(s=>s.dataset.choice);
     else playlist=screens.map(s=>s.id);
     position=playlist.indexOf(id);
@@ -237,16 +286,19 @@ function setupScreens(){
     if(viewport.classList.contains('zoomed') && e.target===viewport)return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}
   });
-  let touch;
-  viewport.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
-  viewport.addEventListener('touchend',e=>{
-    if(!touch||viewport.classList.contains('zoomed'))return;
-    const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
-    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.4)step(dx<0?1:-1);
-    touch=null;
-  },{passive:true});
-
-
+  // Тот же горизонтальный жест на миниатюре и в просмотрщике. Прокрутку страницы не блокируем.
+  function swipe(target,move){
+    let touch;
+    target.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+    target.addEventListener('touchcancel',()=>{touch=null},{passive:true});
+    target.addEventListener('touchend',e=>{
+      if(!touch)return;
+      const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
+      touch=null;
+      if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.4)move(dx<0?1:-1);
+    },{passive:true});
+  }
+  swipe(viewport,delta=>{if(!viewport.classList.contains('zoomed'))step(delta)});
   // Храним позицию в долях кадра. При смене направления продолжаем с видимого места.
   function setupReel(){
     const reel=one('.reel'),track=one('.track'),film=one('.film');
@@ -368,7 +420,7 @@ function setupScreens(){
     viewer.addEventListener('close',()=>{
       if(reelMode&&!viewer.open)slides[position].focus({preventScroll:true});
       // При листании в диалоге прежний снимок мог стать скрытым.
-      if(roles && activeStory===roles && !viewer.open){
+      if(roles && activeGallery && !viewer.open){
         roles.querySelector('.role-example:not([inert]) .screen')?.focus({preventScroll:true});
       }
     });

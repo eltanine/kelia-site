@@ -459,8 +459,17 @@ body[data-page="roadmap"] .post p{text-wrap:balance}
 .role-examples{display:grid;grid-template-columns:minmax(0,1fr)}
 .role-example{grid-area:1/1;display:grid;grid-template-columns:54% minmax(0,1fr);gap:5%;align-items:center;transition:opacity .19s ease-out,transform .22s ease-out}
 .role-example[aria-hidden=true]{visibility:hidden;pointer-events:none;opacity:.15;transform:translateY(5px);transition:none}
-.role-example .screen{grid-area:1/1;min-width:0}
-.role-example .screen img{aspect-ratio:1.6}
+/* У каждой аудитории своя лента. Подпись остаётся под снимком и не закрывает текст. */
+.role-gallery{grid-area:1/1;min-width:0}
+.role-gallery img[hidden]{display:none}
+.role-pager{display:flex;align-items:center;gap:8px;margin-top:10px}
+.role-caption{display:flex;align-items:baseline;gap:12px;flex:1;color:var(--paper);font-size:15px;line-height:1.35;text-wrap:pretty}
+.role-caption span:first-child{flex:none;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.role-pager .icon-btn{justify-content:center}
+@media(max-width:640px){
+ .role-pager{gap:6px}
+ .role-caption{font-size:14px;gap:8px;min-height:2.7em;align-items:center}
+}
 .role-text{grid-area:1/2;align-self:start;min-width:0;max-width:33em}
 .role-text h3{font-size:clamp(24px,2.16vw,32px);line-height:1.15;letter-spacing:-.04em;margin-bottom:18px;text-wrap:balance}
 .role-text p{font-size:clamp(16px,1.18vw,18px);color:var(--muted);line-height:1.53;text-wrap:pretty}
