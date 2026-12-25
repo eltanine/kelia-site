@@ -4,6 +4,8 @@
 @font-face{font-family:"Inter";src:url("assets/fonts/inter-cyrillic-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Inter";src:url("assets/fonts/inter-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20AC,U+2116,U+2122,U+2190-21FF,U+2212,U+FEFF,U+FFFD}
 @font-face{font-family:"Inter";src:url("assets/fonts/inter-cyrillic-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Playfair Display";src:url("assets/fonts/playfair-display-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20AC,U+2116,U+2122,U+2190-21FF,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:"Playfair Display";src:url("assets/fonts/playfair-display-cyrillic-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 /* Нейтральная поверхность помогает различать границы настоящих снимков. */
 :root{color-scheme:dark;--ink:#090a0b;--paper:#f5f5f6;--gold:#efc47c;--muted:#adaeb4;--dim:#96989e;--hair:rgb(239 238 244/.10);--bar:72px}
 *{box-sizing:border-box}
@@ -386,6 +388,44 @@ body[data-page="roadmap"] .post p{text-wrap:balance}
 .install{margin:20px auto 0;display:flex;justify-content:center}
 .viewer-foot .guide-link{margin-top:8px}
 .viewer-foot>div{min-width:0}
+/* Философия создания: эмоциональное предисловие автора, по композиции отличное от полосы о хранении данных. */
+.philosophy{position:relative;isolation:isolate;border-block:1px solid var(--hair);padding-block:clamp(84px,9vw,140px);text-align:center}
+/* Мягкое свечение за заголовком повторяет тёплый свет знака Кельи. */
+.philosophy:before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:min(860px,86vw);height:clamp(300px,34vw,460px);transform:translateX(-50%);background:radial-gradient(closest-side,rgb(239 196 124/.11),rgb(239 196 124/.035) 48%,transparent 78%);filter:blur(8px);pointer-events:none}
+.philosophy-head{position:relative;max-width:900px;margin-inline:auto}
+.philosophy h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(42px,4.6vw,66px);line-height:1.05;letter-spacing:-.025em;color:var(--paper);text-wrap:balance}
+/* Единственный подвижный элемент блока: строка меняется посимвольно, как подсказка в умном поиске Кельи. */
+.philosophy-rotator{position:relative;display:grid;align-items:start;min-height:1.45em;margin-top:clamp(14px,1.5vw,22px);font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(21px,2.25vw,34px);line-height:1.35;letter-spacing:-.008em;color:var(--gold);white-space:pre-wrap;overflow:hidden;filter:drop-shadow(0 0 26px rgb(239 196 124/.33))}
+.philosophy-hint-line{grid-area:1/1;animation:philosophy-hint-blur .8s ease-in-out both}
+@keyframes philosophy-hint-blur{0%,to{filter:blur(0)}50%{filter:blur(2px)}}
+.philosophy-hint-line>span{display:inline-block;animation:philosophy-hint-enter .3s cubic-bezier(.18,.83,.32,1.12) both}
+.philosophy-hint-line[data-out=true]>span{animation:philosophy-hint-leave .2s ease-in both}
+@keyframes philosophy-hint-enter{0%{opacity:0;transform:translateY(15px) scale(.5)}to{opacity:1;transform:none}}
+@keyframes philosophy-hint-leave{0%{opacity:1;transform:none}to{opacity:0;transform:translateY(-2px) scale(.5)}}
+/* История автора: узкая колонка-письмо по центру страницы. */
+.philosophy-story{max-width:40em;margin:clamp(36px,4.2vw,58px) auto 0;text-align:left}
+.philosophy-story p{font-size:clamp(16px,1.2vw,18px);line-height:1.75;color:var(--muted);text-wrap:pretty}
+.philosophy-story p+p{margin-top:16px}
+.philosophy-story .philosophy-lead{font-size:clamp(19px,1.55vw,23px);line-height:1.5;letter-spacing:-.03em;color:var(--paper)}
+.philosophy-story strong{font-weight:500;color:var(--paper)}
+.philosophy-quote{margin:clamp(30px,3.4vw,44px) 0;padding:clamp(20px,2.4vw,28px) 0;border-block:1px solid var(--hair);text-align:center}
+.philosophy-quote p{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(21px,2vw,27px);line-height:1.5;letter-spacing:-.008em;color:var(--paper);text-wrap:balance}
+.philosophy-quote cite{display:block;margin-top:12px;font:500 13px/1.4 Inter,Arial,sans-serif;font-style:normal;color:var(--gold)}
+.philosophy-sign{margin-top:clamp(24px,2.4vw,32px);text-align:center;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(17px,1.45vw,20px);color:var(--dim)}
+@media(max-width:880px){
+ .philosophy{padding-block:64px 56px}
+}
+@media(max-width:520px){
+ .philosophy{padding-block:56px 48px}
+ .philosophy h2{font-size:clamp(36px,10.4vw,46px)}
+ .philosophy-rotator{font-size:20px}
+ .philosophy-story .philosophy-lead{font-size:18px}
+ .philosophy-story p{font-size:15px}
+ .philosophy-quote p{font-size:19px}
+}
+@media(max-width:380px){
+ .philosophy-rotator{font-size:18px}
+}
 /* Текст и пример идут по тем же колонкам, что и руководство ниже. */
 .personal{display:grid;grid-template-columns:36% minmax(0,1fr);gap:9%;align-items:center;padding-block:clamp(68px,7vw,108px)}
 .personal h2{font-size:clamp(33px,3.45vw,50px);letter-spacing:-.05em;line-height:1.1;text-wrap:balance}
@@ -464,12 +504,13 @@ body[data-page="roadmap"] .post p{text-wrap:balance}
 .audience-intro{display:grid;grid-template-columns:44% 1fr;gap:5%;align-items:center}
 .audience-intro p{color:var(--muted);line-height:1.55;max-width:38em;text-wrap:pretty}
 .audiences h2{font-size:clamp(33px,3.3vw,48px);letter-spacing:-.05em;text-wrap:balance}
-.role-tabs{display:grid;grid-template-columns:1fr .96fr 1.24fr;gap:12px;margin:clamp(28px,3vw,42px) 0 clamp(32px,3.6vw,52px)}
-.role-tabs button{display:flex;align-items:center;gap:16px;text-align:left;padding:16px clamp(14px,1.65vw,24px);border:1px solid var(--hair);border-radius:14px;background:rgb(255 255 255/.018);color:var(--muted);font-weight:500;font-size:clamp(16px,1.24vw,18px);line-height:1.35;letter-spacing:-.025em;text-wrap:balance;transition:background-color .18s,border-color .18s,color .18s}
+.role-tabs{display:grid;grid-template-columns:1fr .82fr 1.16fr 1.14fr;gap:10px;margin:clamp(28px,3vw,42px) 0 clamp(32px,3.6vw,52px)}
+.role-tabs button{display:flex;align-items:center;gap:12px;text-align:left;padding:14px clamp(12px,1.25vw,18px);border:1px solid var(--hair);border-radius:14px;background:rgb(255 255 255/.018);color:var(--muted);font-weight:500;font-size:clamp(15px,1.08vw,17px);line-height:1.35;letter-spacing:-.025em;text-wrap:balance;transition:background-color .18s,border-color .18s,color .18s}
 #role-books{--symbol:url("assets/role-books.svg?v=2")}
 #role-church{--symbol:url("assets/role-church.svg?v=2")}
 #role-board{--symbol:url("assets/role-board.svg?v=2")}
-.role-tabs i{flex:none;width:28px;aspect-ratio:1;mask:var(--symbol) center/contain no-repeat;background:currentColor}
+#role-lay{--symbol:url("assets/role-lay.svg?v=2")}
+.role-tabs i{flex:none;width:26px;aspect-ratio:1;mask:var(--symbol) center/contain no-repeat;background:currentColor}
 .role-tabs .role-short{display:none}
 .role-tabs button:hover{background-color:rgb(255 255 255/.05);color:var(--paper)}
 .role-tabs button[aria-selected=true]{border-color:rgb(239 196 124/.48);background:rgb(239 196 124/.065);color:var(--paper)}
@@ -507,10 +548,10 @@ body[data-page="roadmap"] .post p{text-wrap:balance}
  .role-text{grid-area:2/1;max-width:44em}
  .role-text h3{margin-bottom:13px}
  .role-example .guide-link{margin-top:5px}
- .role-tabs{margin:24px 0 28px}
+ .role-tabs{margin:24px 0 28px;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:640px){
- .role-tabs{gap:7px;grid-template-columns:1fr 1.18fr 1fr}
+ .role-tabs{gap:7px;grid-template-columns:1fr 1.15fr 1fr .9fr}
  .role-tabs button{border-radius:12px;font-size:14px;padding:12px 2px}
  .role-tabs button span:first-of-type{display:none}
  .role-tabs .role-short{display:inline}

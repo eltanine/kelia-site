@@ -61,7 +61,25 @@
   </div>
  </div>
 </section>
-<!-- История создания Кельи появится здесь, сразу после карусели. -->
+<!-- Философия создания. Текст-заглушка: оформление подстроится под любую длину. -->
+<section class="philosophy shell" id="philosophy" aria-labelledby="philosophy-title">
+ <div class="philosophy-head">
+  <h2 id="philosophy-title">Философия создания</h2>
+  <!-- Строки перебираются посимвольно, как подсказка в умном поиске Кельи. -->
+  <p class="philosophy-rotator" aria-hidden="true" data-philosophy-lines="От стиха к заметке и обратно.|Читать, не теряя места.|Всё остаётся на вашем диске.|К своим мыслям через время.|Без подписки и рекламы."><span class="philosophy-hint-line">От стиха к заметке и обратно.</span></p>
+ </div>
+ <div class="philosophy-story">
+  <p class="philosophy-lead">Я начал делать <strong>Келью</strong> для&nbsp;себя, когда стал изучать православие: хотелось открыть Евангелие и&nbsp;сразу записать вопрос к&nbsp;конкретному стиху. Так появилась первая версия приложения.</p>
+  <p>Мне не&nbsp;хотелось делать ещё один сервис с&nbsp;подпиской. Келья — это тихая комната на&nbsp;вашем компьютере: заметки лежат обычными файлами Markdown, их&nbsp;можно открыть даже в&nbsp;Блокноте и&nbsp;перенести на&nbsp;другой диск.</p>
+  <blockquote class="philosophy-quote">
+   <p>«Ты же, когда молишься, войди в&nbsp;комнату твою и,&nbsp;затворив дверь твою, помолись Отцу твоему, Который втайне…»</p>
+   <cite>Евангелие от Матфея, 6:6</cite>
+  </blockquote>
+  <p>Здесь нет ленты и&nbsp;уведомлений. Есть текст, место для мысли и&nbsp;инструменты, чтобы к&nbsp;ней вернуться. Если через месяц вы снова откроете этот стих, Келья поможет найти записанное.</p>
+  <p>Если она поможет так&nbsp;же внимательно читать и&nbsp;вам, я&nbsp;буду рад.</p>
+  <p class="philosophy-sign">Автор «Кельи»</p>
+ </div>
+</section>
 <!-- В двух видах показываем один фрагмент, без служебных полей в начале файла. -->
 <section class="personal shell" id="privacy" aria-labelledby="personal-title">
  <div class="personal-copy">
@@ -91,7 +109,7 @@
   <figcaption><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg>Чтение Евангелия.md · Фрагмент</figcaption>
  </figure>
 </section>
-<!-- Три способа разобрать одну главу. Снимки открываются в общей галерее сайта. -->
+<!-- Четыре способа разобрать одну главу. Снимки открываются в общей галерее сайта. -->
 <section class="audiences shell" id="audiences" aria-labelledby="audience-title">
  <div class="audience-intro">
   <h2 id="audience-title">Кому пригодится Келья</h2>
@@ -109,6 +127,10 @@
   <button type="button" role="tab" id="role-board" data-choice="role-lesson" aria-label="Преподаватели воскресных школ и катехизаторы" aria-controls="task-board" aria-selected="false" tabindex="-1">
    <i aria-hidden="true"></i>
    <span>Преподаватели воскресных школ и катехизаторы</span><span class="role-short">Педагоги</span>
+  </button>
+  <button type="button" role="tab" id="role-lay" data-choice="role-lay-pharisee" aria-label="Глубоковерующие миряне и исследователи" aria-controls="task-lay" aria-selected="false" tabindex="-1">
+   <i aria-hidden="true"></i>
+   <span>Глубоковерующие миряне и исследователи</span><span class="role-short">Миряне</span>
   </button>
  </div>
  <div class="role-examples">
@@ -197,6 +219,37 @@
      <span class="enlarge"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg></span></button>
     <div class="role-pager">
      <span class="role-caption" aria-live="polite" aria-atomic="true"><span>1 / 3</span><span>Притча о добром самарянине</span></span>
+     <button class="icon-btn" data-frame-step="-1" aria-label="Предыдущий снимок"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+     <button class="icon-btn" data-frame-step="1" aria-label="Следующий снимок"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+   </div>
+  </div>
+  <div class="role-example" id="task-lay" role="tabpanel" aria-labelledby="role-lay" aria-hidden="true" inert>
+   <div class="role-text">
+    <h3>Личное исследование Писания</h3>
+    <p>Читайте Писание с&nbsp;толкованиями и&nbsp;Словарём, а&nbsp;свои мысли сохраняйте прямо у&nbsp;стиха. К&nbsp;каждой цитате можно вернуться, даже если забылось название заметки.</p>
+    <p>Когда тема вырастает из&nbsp;одной заметки, Келья собирает цитаты, статьи и&nbsp;книги в&nbsp;одно исследование — с&nbsp;досками, связями и&nbsp;поиском.</p>
+    <p><strong>Стих → толкование → словарь → ваше исследование.</strong></p>
+    <p>Всё хранится на&nbsp;вашем компьютере в&nbsp;обычных Markdown-файлах. Без регистрации и&nbsp;подписки.</p>
+    <a class="guide-link" href="guide/Kelia_0.1.0_RU.html#ch-docs-guides-books">Как собрать конспект книги и вернуться к цитате <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+   </div>
+   <div class="role-gallery" role="group" aria-label="Снимки Кельи">
+    <button class="screen" data-shot="role-lay-pharisee" aria-label="Рассмотреть снимок. Мытарь и фарисей">
+     <img data-frame="role-lay-pharisee" data-title="Мытарь и фарисей" data-full="assets/screens/showcase/role-lay-pharisee.webp"
+      draggable="false" loading="lazy" decoding="async" width="1280" height="800"
+      src="assets/screens/showcase/role-lay-pharisee-1280.webp" srcset="assets/screens/showcase/role-lay-pharisee-1280.webp 1280w, assets/screens/showcase/role-lay-pharisee.webp 2880w"
+      sizes="(max-width: 880px) 91vw, min(49vw, 704px)" alt="Слева заметка «Мытарь и фарисей» со ссылкой на Лк 18:13 и толкованием Феофилакта Болгарского. Справа в Писании выделен стих 13.">
+     <img hidden data-help="editor-s4" data-link="Как добавить таблицу в заметку" data-frame="role-lay-humility" data-title="Смирение в Писании" data-full="assets/screens/showcase/role-lay-humility.webp"
+      draggable="false" loading="lazy" decoding="async" width="1280" height="800"
+      src="assets/screens/showcase/role-lay-humility-1280.webp" srcset="assets/screens/showcase/role-lay-humility-1280.webp 1280w, assets/screens/showcase/role-lay-humility.webp 2880w"
+      sizes="(max-width: 880px) 91vw, min(49vw, 704px)" alt="Заметка «Смирение в Писании» с таблицей стихов, деревом папок слева и структурой заметки справа.">
+     <img hidden data-help="boards-s8" data-link="Как соединять и группировать карточки" data-frame="role-lay-board" data-title="Схема о смирении" data-full="assets/screens/showcase/role-lay-board.webp"
+      draggable="false" loading="lazy" decoding="async" width="1280" height="800"
+      src="assets/screens/showcase/role-lay-board-1280.webp" srcset="assets/screens/showcase/role-lay-board-1280.webp 1280w, assets/screens/showcase/role-lay-board.webp 2880w"
+      sizes="(max-width: 880px) 91vw, min(49vw, 704px)" alt="На доске «Смирение в Писании — схема» связаны стих Мф 5:3, статья «Нищета духовная» и заметки «Мытарь и фарисей» и «Смирение в Писании».">
+     <span class="enlarge"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg></span></button>
+    <div class="role-pager">
+     <span class="role-caption" aria-live="polite" aria-atomic="true"><span>1 / 3</span><span>Мытарь и фарисей</span></span>
      <button class="icon-btn" data-frame-step="-1" aria-label="Предыдущий снимок"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
      <button class="icon-btn" data-frame-step="1" aria-label="Следующий снимок"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>

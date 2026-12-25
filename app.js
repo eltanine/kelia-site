@@ -454,3 +454,52 @@ function setupNoteExample(){
   group.hidden=false;
 }
 if(home)setupNoteExample();
+
+// Заголовок «Философия создания»: строки меняются посимвольно, как подсказка в умном поиске Кельи.
+function setupPhilosophy(){
+  const box=one('[data-philosophy-lines]');
+  if(!box)return;
+  const items=(box.dataset.philosophyLines||'').split('|').map(s=>s.trim()).filter(Boolean);
+  if(items.length<2)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let current=0,timer=0;
+  function makeLine(index,out){
+    const line=document.createElement('span');
+    line.className='philosophy-hint-line';
+    if(out)line.dataset.out='true';
+    [...items[index%items.length]].forEach((char,i)=>{
+      const letter=document.createElement('span');
+      letter.textContent=char;
+      letter.style.animationDelay=(i*12)+'ms';
+      line.append(letter);
+    });
+    return line;
+  }
+  function show(index){
+    const old=box.querySelector('.philosophy-hint-line:not([data-out])');
+    if(old){
+      old.dataset.out='true';
+      setTimeout(()=>old.remove(),260);
+    }
+    box.append(makeLine(index,false));
+    current=index;
+  }
+  function start(){
+    clearInterval(timer);
+    if(reduce.matches || document.hidden)return;
+    timer=setInterval(()=>show(current+1),2400);
+  }
+  function reset(){
+    clearInterval(timer);
+    box.replaceChildren(makeLine(0,false));
+    current=0;
+    start();
+  }
+  reset();
+  reduce.addEventListener('change',reset);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)clearInterval(timer);
+    else start();
+  });
+}
+if(home)setupPhilosophy();
