@@ -487,7 +487,7 @@ function setupPhilosophy(){
   function start(){
     clearInterval(timer);
     if(reduce.matches || document.hidden)return;
-    timer=setInterval(()=>show(current+1),3600);
+    timer=setInterval(()=>show(current+1),4500);
   }
   function reset(){
     clearInterval(timer);
