@@ -55,7 +55,7 @@ nav a:hover,nav a[aria-current]{color:var(--paper)}
 .hero{--shot:min(80vw,1280px);--pitch:calc(96% + 24px)}
 .intro{padding:clamp(50px,5vw,86px) 0 0;text-align:center}
 .intro h1{font-size:clamp(43px,4.7vw,82px);font-weight:600;letter-spacing:-.055em;line-height:1.07;text-wrap:balance}
-.intro p{font-size:clamp(17px,1.34vw,21px);line-height:1.48;letter-spacing:-.023em;margin:20px auto 0;max-width:34em;text-wrap:balance;color:var(--muted)}
+.intro p{font-size:clamp(17px,1.34vw,21px);line-height:1.48;letter-spacing:-.023em;margin:20px auto 0;max-width:46em;text-wrap:balance;color:var(--muted)}
 .actions{justify-content:center;gap:22px;margin-top:29px}
 .actions .win{width:17px}
 .version,.all-shots{display:inline-flex;gap:5px;font-size:14px;color:var(--muted);align-items:center;min-height:40px;transition:color .17s}
@@ -102,13 +102,13 @@ nav a:hover,nav a[aria-current]{color:var(--paper)}
 @media(max-width:1050px){
  .hero{--shot:82vw}
  .intro h1{font-size:5.5vw}
- .intro p{max-width:32em}
+ .intro p{max-width:38em}
 }
 @media(max-width:760px){
  .hero{--shot:min(86vw,calc(100vw - 96px));--pitch:calc(96% + 12px)}
  .intro h1{font-size:clamp(35px,7.9vw,48px)}
  .intro h1 span{display:block}
- .intro p{font-size:16px;max-width:29em;text-wrap:pretty}
+ .intro p{font-size:16px;max-width:34em;text-wrap:pretty}
  .film .shift{width:36px;height:36px;min-height:36px}
  .shift.prev{left:8px}.shift.next{right:8px}
  .film-footer{grid-template-columns:auto 1fr;width:var(--shot);gap:0 12px}
