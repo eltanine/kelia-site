@@ -331,6 +331,11 @@ body[data-page="roadmap"] .post h2{margin-bottom:20px}
 body[data-page="roadmap"] .post p{text-wrap:balance}
 /* На Roadmap золотая точка отмечает текущий этап. */
 .entry.current aside:before{background:var(--gold)}
+/* Кнопка «Все обновления» раскрывает вышедшие выпуски над таймлайном. */
+.roadmap-head{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+#all-updates-toggle .ico{transition:transform .2s}
+#all-updates-toggle[aria-expanded=true] .ico{transform:rotate(180deg)}
+body[data-page="roadmap"] #v0-1-0 aside:before{background:#69696e}
 .journal{min-height:84vh}
 .feed-head{padding:72px 0;border-bottom:1px solid var(--hair)}
 .feed-head h1,.feature-head h1{font-size:48px;letter-spacing:-.05em;line-height:1;font-weight:500}

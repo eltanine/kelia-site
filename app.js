@@ -503,3 +503,15 @@ function setupPhilosophy(){
   });
 }
 if(home)setupPhilosophy();
+
+// Кнопка «Все обновления» на Roadmap раскрывает блок вышедших обновлений над таймлайном.
+function setupRoadmapUpdates(){
+  const button=one('#all-updates-toggle'), panel=one('#v0-1-0');
+  if(!button||!panel)return;
+  button.onclick=()=>{
+    const open=panel.hidden;
+    panel.hidden=!open;
+    button.setAttribute('aria-expanded',String(open));
+  };
+}
+setupRoadmapUpdates();
