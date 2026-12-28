@@ -155,6 +155,12 @@ nav a:hover,nav a[aria-current]{color:var(--paper)}
 .story-item button:is([aria-expanded=true],:hover,:focus-visible) .ico{opacity:1}
 .story-item p,.qa p,.modal p{line-height:1.65;color:var(--muted);text-wrap:pretty}
 .story-item p{margin:-5px 0 20px;font-size:15px}
+/* Объединённый пункт «Толкование рядом»: вложенный блок «Выбор автора» с собственной иерархией. */
+.story-item .story-body>p{margin:-5px 0 20px}
+.story-item .story-body>.guide-link{margin-bottom:20px}
+.story-callout{margin:0 0 4px;padding:14px 16px 15px;border:1px solid var(--hair);border-left:2px solid rgb(239 196 124/.65);border-radius:0 10px 10px 0;background:rgb(255 255 255/.028)}
+.story-item .story-callout p{margin:0;font-size:15px}
+.story-subhead{margin:0 0 6px;font-size:14px;font-weight:600;line-height:1.35;letter-spacing:-.015em;color:var(--paper)}
 .story-item .guide-link,.qa .guide-link{display:flex;width:fit-content;margin-top:12px}
 #storage .screen{padding:clamp(10px,2vw,32px);background:#101113;aspect-ratio:1.6}
 #storage .screen img{height:100%}
@@ -169,6 +175,8 @@ nav a:hover,nav a[aria-current]{color:var(--paper)}
  .story-item button{padding-block:13px}
  .story-item button .ico{transform:rotate(90deg)}
  .story-item p{margin-top:-2px;font-size:14px}
+ .story-item .story-body>p{margin-top:-2px}
+ .story-item .story-callout p{margin:0;font-size:14px}
 }
 @media(max-width:520px){
  .feature-head{align-items:baseline}
