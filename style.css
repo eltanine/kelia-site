@@ -168,6 +168,9 @@ nav a:hover,nav a[aria-current]{color:var(--paper)}
 .story-points strong{display:block;margin-bottom:3px;font-size:14px;font-weight:600;letter-spacing:-.015em;color:var(--paper)}
 /* Сноска в конце пункта: второстепенное пояснение, не перегружающее основной текст. */
 .story-item .story-body>p.story-footnote{margin:0 0 18px;padding-top:10px;border-top:1px solid var(--hair);font-size:13.5px;line-height:1.55;color:var(--dim)}
+/* Внутренняя ссылка на другой пункт — золотая, без стрелки. */
+.story-inline-link{color:var(--gold);text-decoration:underline;text-decoration-color:rgb(239 196 124/.4);text-underline-offset:3px;transition:color .17s,text-decoration-color .17s}
+.story-inline-link:hover{color:var(--paper);text-decoration-color:currentColor}
 .story-item .guide-link,.qa .guide-link{display:flex;width:fit-content;margin-top:12px}
 #storage .screen{padding:clamp(10px,2vw,32px);background:#101113;aspect-ratio:1.6}
 #storage .screen img{height:100%}

@@ -495,6 +495,18 @@ function setupScreens(){
       }
     });
   }
+  // Ссылки в описаниях функций переходят к нужному пункту и сразу раскрывают его.
+  all('[data-reveal-choice]').forEach(link=>{
+    link.onclick=e=>{
+      const section=document.getElementById(link.dataset.revealSection||'');
+      const button=section?.querySelector('button[data-choice="'+link.dataset.revealChoice+'"]');
+      if(!button)return;
+      e.preventDefault();
+      button.click();
+      section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+      button.focus({preventScroll:true});
+    };
+  });
   if(home)setupReel();
 }
 
