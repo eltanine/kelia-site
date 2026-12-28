@@ -329,6 +329,8 @@ body[data-page="roadmap"]{min-height:100dvh;display:flex;flex-direction:column}
 body[data-page="roadmap"] .journal{flex:1;min-height:0}
 body[data-page="roadmap"] .post h2{margin-bottom:20px}
 body[data-page="roadmap"] .post p{text-wrap:balance}
+/* На Roadmap золотая точка отмечает текущий этап. */
+.entry.current aside:before{background:var(--gold)}
 .journal{min-height:84vh}
 .feed-head{padding:72px 0;border-bottom:1px solid var(--hair)}
 .feed-head h1,.feature-head h1{font-size:48px;letter-spacing:-.05em;line-height:1;font-weight:500}
