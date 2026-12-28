@@ -99,6 +99,8 @@ if(one('#viewer'))setupScreens();
 function setupScreens(){
   // Сценарии используют общую галерею. Предыдущий снимок остаётся видимым до загрузки нового.
   const byId=new Map(screens.map(s=>[s.id,s]));
+  // Исходные описания из screens.js нужны, даже если кадры пункта переопределяют запись.
+  const originalById=new Map(byId);
   // У каждой аудитории своя последовательность. Окно просмотра использует тот же порядок.
   const galleries=new Map();
   all('.role-gallery').forEach(gallery=>{
@@ -167,17 +169,70 @@ function setupScreens(){
   function rememberExample(update){
     history.replaceState({...history.state,...update},'');
   }
+  const storyGalleries=new Map();
   all('.story').forEach(story=>{
-    const choices=[...story.querySelectorAll('[data-choice]')],shot=story.querySelector('.screen');
-    let current=0,sequence=0;
+    const choices=[...story.querySelectorAll('button[data-choice]')],shot=story.querySelector('.screen');
+    // Если у раздела несколько снимков на один пункт, они лежат картинками с data-frame.
+    const frames=[...shot.querySelectorAll('[data-frame]')];
+    const pager=story.querySelector('.story-pager');
+    const caption=pager?.querySelector('.story-caption');
+    let current=0,sequence=0,currentFrames=[],frameIndex=0;
+    function registerFrame(img){
+      const id=img.dataset.frame;
+      const guide=choices[current]?.closest('.story-item')?.querySelector('.guide-link');
+      byId.set(id,{
+        id,
+        name:img.dataset.title||img.alt,
+        alt:img.alt,
+        description:img.dataset.description||originalById.get(id)?.description||img.alt,
+        full:img.dataset.full||'',
+        guide:guide?.href||'',
+        link:guide?.textContent.trim()||img.dataset.title||''
+      });
+    }
+    // Показываем один кадр выбранного пункта и обновляем подпись «1 / 2».
+    function showFrame(index){
+      if(!currentFrames.length)return;
+      frameIndex=(index+currentFrames.length)%currentFrames.length;
+      const img=currentFrames[frameIndex],id=img.dataset.frame;
+      shot.dataset.shot=id;
+      shot.setAttribute('aria-label','Рассмотреть снимок. '+(img.dataset.title||img.alt));
+      if(pager){
+        pager.hidden=currentFrames.length<2;
+        if(caption){
+          caption.firstElementChild.textContent=(frameIndex+1)+' / '+currentFrames.length;
+          caption.lastElementChild.textContent=img.dataset.title||'';
+        }
+      }
+      const show=()=>{
+        if(currentFrames[frameIndex]!==img)return;
+        frames.forEach(frame=>frame.hidden=frame!==img);
+        shot.classList.remove('waiting');
+      };
+      if(img.complete && img.naturalWidth)show();
+      else{
+        shot.classList.add('waiting');
+        img.loading='eager';
+        img.decode().then(show,show);
+      }
+    }
     function select(index){
       current=(index+choices.length)%choices.length;
-      const scene=byId.get(choices[current].dataset.choice);
-      rememberExample({[story.id]:scene.id});
+      const choice=choices[current].dataset.choice;
       choices.forEach((button,i)=>{
         button.setAttribute('aria-expanded',String(i===current));
         document.getElementById(button.getAttribute('aria-controls')).hidden=i!==current;
       });
+      if(frames.length){
+        currentFrames=frames.filter(img=>img.dataset.choice===choice);
+        currentFrames.forEach(registerFrame);
+        storyGalleries.set(story,{ids:currentFrames.map(img=>img.dataset.frame),select:showFrame});
+        showFrame(0);
+        rememberExample({[story.id]:choice});
+        return;
+      }
+      const scene=byId.get(choice);
+      rememberExample({[story.id]:scene.id});
       const request=++sequence;
       // Нажатие во время загрузки открывает уже выбранный пример.
       shot.dataset.shot=scene.id;
@@ -199,8 +254,19 @@ function setupScreens(){
       }
       next.src=url(scene.id);
     }
+    pager?.querySelectorAll('[data-frame-step]').forEach(b=>{
+      b.onclick=()=>showFrame(frameIndex+Number(b.dataset.frameStep));
+    });
+    story.querySelector('.story-pic')?.addEventListener('keydown',e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey||currentFrames.length<2)return;
+      const next={ArrowLeft:frameIndex-1,ArrowRight:frameIndex+1,Home:0,End:currentFrames.length-1}[e.key];
+      if(next===undefined)return;
+      e.preventDefault();
+      showFrame(next);
+    });
     const saved=choices.findIndex(btn=>btn.dataset.choice===history.state?.[story.id]);
     if(saved>0)select(saved);
+    else if(frames.length)select(0);
     choices.forEach((b,i)=>b.onclick=()=>{if(current!==i)select(i)});
   });
 
@@ -250,7 +316,8 @@ function setupScreens(){
     if (reelMode && direction) syncReel(position);
     // При закрытии крупного снимка под ним останется тот же пример.
     if (activeGallery && direction)activeGallery.select(position);
-    if (activeStory && direction)activeStory.querySelector('[data-choice="'+shot.id+'"]').click();
+    // Для пункта с несколькими снимками кадр уже переключён выше, отдельный пункт меню искать не нужно.
+    if (activeStory && direction)activeStory.querySelector('button[data-choice="'+shot.id+'"]')?.click();
     zoom(false);
     large.src=url(shot.id);
     large.alt=shot.alt;
@@ -267,10 +334,10 @@ function setupScreens(){
     reelMode=b.hasAttribute('data-index');
     // Из блока функций листаем примеры только выбранного раздела.
     activeStory=b.closest('.story');
-    activeGallery=galleries.get(b.closest('.role-gallery'));
+    activeGallery=galleries.get(b.closest('.role-gallery')) || (activeStory && storyGalleries.get(activeStory));
     if (reelMode) playlist=all('[data-index]').map(s=>s.dataset.shot);
     else if (activeGallery) playlist=activeGallery.ids;
-    else if (activeStory) playlist=[...activeStory.querySelectorAll('[data-choice]')].map(s=>s.dataset.choice);
+    else if (activeStory) playlist=[...activeStory.querySelectorAll('button[data-choice]')].map(s=>s.dataset.choice);
     else playlist=screens.map(s=>s.id);
     position=playlist.indexOf(id);
     step(0);
@@ -422,6 +489,9 @@ function setupScreens(){
       // При листании в диалоге прежний снимок мог стать скрытым.
       if(roles && activeGallery && !viewer.open){
         roles.querySelector('.role-example:not([inert]) .screen')?.focus({preventScroll:true});
+      }
+      if(!roles && activeStory && activeGallery && !viewer.open){
+        activeStory.querySelector('.screen')?.focus({preventScroll:true});
       }
     });
   }

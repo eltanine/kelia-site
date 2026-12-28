@@ -549,13 +549,13 @@ body[data-page="roadmap"] #v0-1-0 aside:before{background:#69696e}
 /* У каждой аудитории своя лента. Подпись остаётся под снимком и не закрывает текст. */
 .role-gallery{grid-area:1/1;min-width:0}
 .role-gallery img[hidden]{display:none}
-.role-pager{display:flex;align-items:center;gap:8px;margin-top:10px}
-.role-caption{display:flex;align-items:baseline;gap:12px;flex:1;color:var(--paper);font-size:15px;line-height:1.35;text-wrap:pretty}
-.role-caption span:first-child{flex:none;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
-.role-pager .icon-btn{justify-content:center}
+.role-pager,.story-pager{display:flex;align-items:center;gap:8px;margin-top:10px}
+.role-caption,.story-caption{display:flex;align-items:baseline;gap:12px;flex:1;color:var(--paper);font-size:15px;line-height:1.35;text-wrap:pretty}
+.role-caption span:first-child,.story-caption span:first-child{flex:none;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.role-pager .icon-btn,.story-pager .icon-btn{justify-content:center}
 @media(max-width:640px){
- .role-pager{gap:6px}
- .role-caption{font-size:14px;gap:8px;min-height:2.7em;align-items:center}
+ .role-pager,.story-pager{gap:6px}
+ .role-caption,.story-caption{font-size:14px;gap:8px;min-height:2.7em;align-items:center}
 }
 .role-text{grid-area:1/2;align-self:start;min-width:0;max-width:33em}
 .role-text h3{font-size:clamp(24px,2.16vw,32px);line-height:1.15;letter-spacing:-.04em;margin-bottom:18px;text-wrap:balance}
