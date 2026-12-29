@@ -36,7 +36,18 @@
 </header>
 <main id="main" class="shell features">
  <div class="feature-head"><h1>Возможности Кельи</h1>
- <label class="jump"><select aria-label="Перейти к разделу" id="jump"><option disabled selected value="">Выбрать раздел</option><option value="bible">Писание</option><option value="notes">Заметки</option><option value="books">Библиотека</option><option value="dictionary">Словарь</option><option value="days">Святцы</option><option value="stats">Статистика</option><option value="storage">Хранилище</option></select><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></label></div>
+ <div class="section-menu">
+  <button type="button" class="menu-trigger section-trigger" id="section-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="section-list">Выбрать раздел<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <ul class="section-list" id="section-list" aria-labelledby="section-toggle" hidden>
+   <li><a href="#bible" data-section="bible">Писание</a></li>
+   <li><a href="#notes" data-section="notes">Заметки</a></li>
+   <li><a href="#books" data-section="books">Библиотека</a></li>
+   <li><a href="#dictionary" data-section="dictionary">Словарь</a></li>
+   <li><a href="#days" data-section="days">Святцы</a></li>
+   <li><a href="#stats" data-section="stats">Статистика</a></li>
+   <li><a href="#storage" data-section="storage">Хранилище</a></li>
+  </ul>
+ </div></div>
 <section class="story" id="bible" aria-labelledby="title-bible">
  <h2 id="title-bible" tabindex="-1">Писание</h2>
  <div class="story-pic"><button class="screen" data-shot="reading" aria-label="Рассмотреть снимок. Чтение главы"><img fetchpriority="high" decoding="async" width="1280" height="800" src="assets/screens/showcase/reading-1280.webp" srcset="assets/screens/showcase/reading-1280.webp 1280w, assets/screens/showcase/reading.webp 2560w" sizes="(max-width: 880px) 89vw, min(57vw, 820px)" alt="Глава Писания с указателем книг, выбором перевода и настройками чтения"><span class="enlarge"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg></span></button></div>

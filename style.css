@@ -136,11 +136,24 @@ nav a:hover,nav a[aria-current]{color:var(--paper)}
 /* У каждого раздела свой снимок. Соседние примеры доступны сразу при прокрутке. */
 .features{padding-top:clamp(48px,5vw,76px)}
 .feature-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:clamp(32px,4vw,60px)}
-.jump{display:inline-flex;align-items:center;position:relative;font-size:14px;font-weight:500}
-.jump select{font:inherit;letter-spacing:inherit;cursor:pointer;appearance:none;color:var(--paper);background:transparent;border:1px solid var(--hair);border-radius:10px;padding:0 34px 0 14px;height:40px;width:172px}
-.jump select:hover{border-color:#fff4}
-.jump option{color:var(--paper);background:#191a1e}
-.jump .ico{pointer-events:none;position:absolute;right:12px;transform:rotate(90deg);color:var(--muted)}
+/* Общая кнопка для действий в шапках разделов: «Выбрать раздел» и «Все обновления». */
+.menu-trigger{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid rgb(255 255 255/.13);border-radius:12px;background:rgb(255 255 255/.025);color:var(--paper);font-size:14px;font-weight:500;letter-spacing:-.015em;line-height:1;white-space:nowrap;transition:background-color .18s,border-color .18s,color .18s}
+.menu-trigger:hover{background:rgb(255 255 255/.07);border-color:rgb(255 255 255/.24)}
+.menu-trigger:active{transform:translateY(1px)}
+.menu-trigger .ico{width:16px;height:16px;color:var(--muted);transition:transform .2s,color .18s}
+.menu-trigger[aria-expanded=true]{background:rgb(239 196 124/.07);border-color:rgb(239 196 124/.4);color:var(--paper)}
+.menu-trigger[aria-expanded=true] .ico{transform:rotate(180deg);color:var(--gold)}
+/* Выпадающий список разделов под кнопкой «Выбрать раздел». */
+.section-menu{position:relative;display:inline-flex}
+.section-list{position:absolute;top:calc(100% + 10px);right:0;z-index:20;min-width:236px;max-width:calc(100vw - 32px);margin:0;padding:6px;list-style:none;border:1px solid rgb(255 255 255/.12);border-radius:16px;background:#141518;box-shadow:0 24px 60px rgb(0 0 0/.55),0 2px 8px rgb(0 0 0/.4);animation:section-menu-in .16s ease-out}
+.section-list a{display:flex;align-items:center;padding:10px 14px;border-radius:10px;color:#d5d6da;font-size:14px;font-weight:500;letter-spacing:-.015em;line-height:1.3;transition:background-color .15s,color .15s}
+.section-list a:hover,.section-list a:focus-visible{background:rgb(255 255 255/.07);color:var(--paper)}
+.section-list a:focus-visible{outline:none;box-shadow:inset 0 0 0 1px rgb(239 196 124/.45)}
+@keyframes section-menu-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* На узких экранах кнопка уходит на отдельную строку слева, поэтому список выравниваем по её левому краю. */
+@media(max-width:660px){
+ .section-list{left:0;right:auto}
+}
 .story{border-top:1px solid var(--hair);padding-block:clamp(44px,5vw,80px);display:grid;grid-template-columns:31% minmax(0,1fr);column-gap:5%;grid-template-rows:auto 1fr;align-items:start;scroll-margin-top:-18px}
 .story h2{font-size:clamp(28px,2.35vw,36px);margin-bottom:26px}
 .story h2:focus{outline:none}
@@ -192,8 +205,6 @@ nav a:hover,nav a[aria-current]{color:var(--paper)}
 }
 @media(max-width:520px){
  .feature-head{align-items:baseline}
- .jump select{border:none;padding-left:0;width:151px}
- .jump .ico{right:14px}
  .story{padding-block:36px}
 }
 .faq{display:grid;gap:9%;margin-block:clamp(96px,10vw,150px)}
@@ -353,8 +364,6 @@ body[data-page="roadmap"] .post p{text-wrap:balance}
 .entry.current aside:before{background:var(--gold)}
 /* Кнопка «Все обновления» раскрывает вышедшие выпуски над таймлайном. */
 .roadmap-head{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
-#all-updates-toggle .ico{transition:transform .2s}
-#all-updates-toggle[aria-expanded=true] .ico{transform:rotate(180deg)}
 body[data-page="roadmap"] #v0-1-0 aside:before{background:#69696e}
 .journal{min-height:84vh}
 .feed-head{padding:72px 0;border-bottom:1px solid var(--hair)}

@@ -157,14 +157,51 @@ function setupScreens(){
   });
   const url=id=>byId.get(id).full || 'assets/screens/'+byId.get(id).file;
   const pad=n=>String(n).padStart(2,'0');
-  // Переход к разделу оставляет доступными и остальные примеры на странице.
-  const jump=one('#jump');
-  if(jump)jump.onchange=()=>{
-    const name=jump.value;
-    jump.selectedIndex=0;
-    location.hash=name;
-    document.getElementById('title-'+name).focus({preventScroll:true});
-  };
+  // Список разделов в шапке «Функций»: выбор прокручивает к разделу и ставит фокус на его заголовок.
+  const sectionMenu=one('.section-menu');
+  if(sectionMenu){
+    const trigger=sectionMenu.querySelector('.section-trigger');
+    const list=sectionMenu.querySelector('.section-list');
+    const links=[...list.querySelectorAll('a[data-section]')];
+    function toggle(open){
+      trigger.setAttribute('aria-expanded',String(open));
+      list.hidden=!open;
+    }
+    trigger.onclick=e=>{
+      const open=list.hidden;
+      toggle(open);
+      if(open && e.detail===0)links[0]?.focus({preventScroll:true});
+    };
+    links.forEach(link=>{
+      link.onclick=e=>{
+        e.preventDefault();
+        const name=link.dataset.section;
+        const target=document.getElementById('title-'+name);
+        toggle(false);
+        // Адрес меняем через pushState, чтобы прокрутку делал только scrollIntoView (и повторный выбор тоже работал).
+        if(location.hash!=='#'+name)history.pushState(null,'','#'+name);
+        target?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+        target?.focus({preventScroll:true});
+      };
+      link.onkeydown=e=>{
+        const index=links.indexOf(link);
+        const next={ArrowDown:index+1,ArrowUp:index-1,Home:0,End:links.length-1}[e.key];
+        if(next===undefined)return;
+        e.preventDefault();
+        links[(next+links.length)%links.length].focus();
+      };
+    });
+    document.addEventListener('click',e=>{
+      if(!list.hidden && !sectionMenu.contains(e.target))toggle(false);
+    });
+    sectionMenu.addEventListener('keydown',e=>{
+      if(e.key==='Escape' && !list.hidden){
+        e.preventDefault();
+        toggle(false);
+        trigger.focus();
+      }
+    });
+  }
   // Сохраняем выбранный пример при возврате из руководства.
   function rememberExample(update){
     history.replaceState({...history.state,...update},'');
